@@ -29,6 +29,7 @@ export const CHARACTERS = [
   { id: 'cat_3', name: '러시안블루', img: 'cat_3.png', cat: 'cat' },
   { id: 'cat_4', name: '먼치킨', img: 'cat_4.png', cat: 'cat' },
   { id: 'cat_5', name: '페르시안', img: 'cat_5.png', cat: 'cat' },
+  { id: 'cat_6_base', name: '스핑크스 (기본)', img: 'cat_6_base.png', cat: 'cat' },
   { id: 'cat_6', name: '스핑크스 (주술사)', img: 'cat_6.png', cat: 'cat' },
   { id: 'cat_tuxedo', name: '턱시도', img: 'cat_tuxedo.png', cat: 'cat' },
   { id: 'cat_8', name: '치즈냥이', img: 'cat_8.png', cat: 'cat' },
