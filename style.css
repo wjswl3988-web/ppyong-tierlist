@@ -1,0 +1,406 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #141724;
+  color: #f3f5fc;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  min-height: 100vh;
+  padding: 18px 16px 48px;
+}
+
+.page-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 상단 툴바 */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #1c2135;
+  border: 1.5px solid #2e3759;
+}
+
+.title-block h1 {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #9ba6cc;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tool-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #3c4870;
+  background: #252d47;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.08s ease, border-color 0.14s ease;
+}
+
+.tool-btn:hover {
+  background: #303a5c;
+  border-color: #60a5fa;
+}
+
+.tool-btn:active {
+  transform: scale(0.96);
+}
+
+.tool-btn.primary {
+  border-color: #38bdf8;
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.tool-btn.primary:hover {
+  background: #0ea5e9;
+}
+
+.tool-btn.danger {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+}
+
+.tool-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.36);
+}
+
+/* 티어 보드 */
+.tier-board {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #2d3654;
+  background: #181d2e;
+}
+
+.tier-row {
+  display: flex;
+  min-height: 106px;
+  border-bottom: 2px solid #28304d;
+  transition: background 0.12s ease;
+}
+
+.tier-row:last-child {
+  border-bottom: none;
+}
+
+.tier-label-cell {
+  width: 112px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  color: #111827;
+  font-weight: 900;
+  position: relative;
+}
+
+.tier-name-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+}
+
+.tier-name-input:focus {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+}
+
+.tier-dropzone {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 10px;
+  min-height: 106px;
+  background: #1a2033;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tier-dropzone.drag-over,
+.pool-dropzone.drag-over {
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: inset 0 0 0 2px #38bdf8;
+}
+
+.tier-dropzone.tap-target {
+  cursor: pointer;
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.tier-controls {
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #141929;
+  border-left: 1.5px solid #28304d;
+  padding: 4px;
+}
+
+.tier-ctrl-btn {
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #354166;
+  background: #1f2740;
+  color: #cbd5f5;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tier-ctrl-btn:hover {
+  background: #2f3b5e;
+  color: #ffffff;
+}
+
+.tier-ctrl-btn.del:hover {
+  background: #991b1b;
+  border-color: #ef4444;
+}
+
+/* 캐릭터 카드 */
+.char-card {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 5px 5px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2.5px solid #242238;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  position: relative;
+}
+
+.char-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.char-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.94);
+}
+
+.char-card.selected {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.65), 0 8px 18px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.char-card.mythic {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+
+.char-card img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+.char-name {
+  font-size: 10px;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.2;
+  word-break: keep-all;
+  max-width: 100%;
+}
+
+.hide-names .char-name {
+  display: none;
+}
+
+.hide-names .char-card {
+  width: 78px;
+  padding: 4px;
+}
+
+/* 캐릭터 풀 */
+.pool-section {
+  border-radius: 16px;
+  background: #1c2135;
+  border: 1.5px solid #2e3759;
+  padding: 14px 16px 18px;
+}
+
+.pool-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pool-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pool-title-wrap h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pool-count {
+  font-size: 13px;
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.toggle-names {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #cbd5f5;
+  cursor: pointer;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-tab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #354166;
+  background: #232b45;
+  color: #cbd5f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-tab.active {
+  border-color: #38bdf8;
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.pool-dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  min-height: 112px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #141929;
+  border: 1.5px dashed #354166;
+}
+
+/* 토스트 */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #0ea5e9;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 10px 8px 36px;
+  }
+
+  .tier-label-cell {
+    width: 74px;
+    padding: 4px;
+  }
+
+  .tier-name-input {
+    font-size: 14px;
+  }
+
+  .char-card {
+    width: 68px;
+    padding: 4px 3px;
+  }
+
+  .char-card img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .char-name {
+    font-size: 9px;
+  }
+
+  .tier-controls {
+    width: 34px;
+  }
+
+  .tier-ctrl-btn {
+    width: 24px;
+    height: 22px;
+    font-size: 10px;
+  }
+}

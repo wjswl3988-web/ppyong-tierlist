@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>냥아치 &amp; 개야치 · 캐릭터 티어리스트</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- 헤더 & 툴바 -->
+    <header class="topbar">
+      <div class="title-block">
+        <h1>냥아치 &amp; 개야치 · 캐릭터 티어리스트</h1>
+        <p class="subtitle">드래그 앤 드롭하거나 카드를 클릭한 뒤 티어 행을 눌러 배치하세요 (티어 이름 클릭 시 직접 수정 가능)</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="tool-btn" id="btn-preset-grade">등급 프리셋 (일반~신화)</button>
+        <button type="button" class="tool-btn" id="btn-preset-sabcd">S~D 프리셋</button>
+        <button type="button" class="tool-btn" id="btn-add-tier">+ 티어 추가</button>
+        <button type="button" class="tool-btn primary" id="btn-export-png">PNG 이미지 저장</button>
+        <button type="button" class="tool-btn" id="btn-copy-text">텍스트 복사</button>
+        <button type="button" class="tool-btn danger" id="btn-reset">초기화</button>
+      </div>
+    </header>
+
+    <!-- 티어 보드 -->
+    <section class="tier-board" id="tier-board"></section>
+
+    <!-- 미배치 캐릭터 풀 -->
+    <section class="pool-section">
+      <div class="pool-header">
+        <div class="pool-title-wrap">
+          <h2>캐릭터 풀 <span class="pool-count" id="pool-count"></span></h2>
+          <label class="toggle-names">
+            <input type="checkbox" id="chk-show-names" checked />
+            <span>이름 표시</span>
+          </label>
+        </div>
+        <div class="filter-tabs" id="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">전체</button>
+          <button type="button" class="filter-tab" data-filter="mythic">궁극 진화 (8)</button>
+          <button type="button" class="filter-tab" data-filter="job">직업·장비 (10)</button>
+          <button type="button" class="filter-tab" data-filter="cat">기본 고양이 (12)</button>
+          <button type="button" class="filter-tab" data-filter="dog">기본 강아지 (11)</button>
+          <button type="button" class="filter-tab" data-filter="etc">주인공·적 (6)</button>
+        </div>
+      </div>
+      <div class="pool-dropzone" id="unranked-pool" data-tier-id="pool"></div>
+    </section>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
