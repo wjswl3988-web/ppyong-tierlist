@@ -183,6 +183,24 @@ function loadState() {
     const catPool = (parsed.catPool || []).filter((id) => CHAR_MAP[id]?.side === 'cat' && !seen.has(id) && seen.add(id));
     const dogPool = (parsed.dogPool || []).filter((id) => CHAR_MAP[id]?.side === 'dog' && !seen.has(id) && seen.add(id));
 
+    // 예전에 저장된 등급 보드(신화~일반)에는 '초월' 행이 없으므로 맨 위에 자동 추가
+    const hasGradeBoard = parsed.tiers.some((t) => t.name === '신화');
+    if (hasGradeBoard && !parsed.tiers.some((t) => t.id === 't0' || t.name === '초월')) {
+      const mythicTier = parsed.tiers.find((t) => t.name === '신화');
+      const newTrans = { id: 't0', name: '초월', color: '#ff4d4f', catItems: [], dogItems: [] };
+      // 이전 버전에서 '신화' 칸으로 임시 배치됐던 초월 캐릭터들을 초월 행으로 이동
+      if (mythicTier) {
+        mythicTier.catItems = mythicTier.catItems.filter((id) => {
+          if (AUTO_TRANS_CAT.has(id)) { newTrans.catItems.push(id); return false; }
+          return true;
+        });
+        mythicTier.dogItems = mythicTier.dogItems.filter((id) => {
+          if (AUTO_TRANS_DOG.has(id)) { newTrans.dogItems.push(id); return false; }
+          return true;
+        });
+      }
+      parsed.tiers.unshift(newTrans);
+    }
     const transTier =
       parsed.tiers.find((t) => t.id === 't0' || t.name === '초월') ||
       parsed.tiers.find((t) => t.id === 't1' || t.name === '신화');
