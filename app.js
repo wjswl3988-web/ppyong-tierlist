@@ -10,17 +10,21 @@ export const CHARACTERS = [
   { id: 'ult_baekgu', name: '백구 (조선 대장군)', img: 'dog_ult_baekgu_general.png', cat: 'mythic' },
   { id: 'ult_husky', name: '허스키 (얼음 바이킹)', img: 'dog_ult_husky_viking.png', cat: 'mythic' },
   { id: 'ult_collie_mecha', name: '보더콜리 (레드&골드 메카)', img: 'dog_ult_bordercollie_mecha.png', cat: 'mythic' },
+  { id: 'ult_sigor_sheriff', name: '시고르자브종 (서부 보안관)', img: 'dog_ult_sigor_sheriff.png', cat: 'mythic' },
+  { id: 'ult_tuxedo_007', name: '턱시도 (007 비밀요원)', img: 'cat_ult_tuxedo_007.png', cat: 'mythic' },
 
-  // 직업 · 장비 업그레이드 2등신 (10종)
+  // 직업 · 장비 업그레이드 2등신 (12종)
   { id: 'job_tuxedo', name: '턱시도 (007 생선총)', img: 'cat_tuxedo_gun1.png', cat: 'job' },
   { id: 'job_scottish', name: '스코티시 (낚시꾼·골드)', img: 'cat_1_fisher.png', cat: 'job' },
   { id: 'job_rusblue', name: '러시안블루 (얼음 마법사)', img: 'cat_3_ice.png', cat: 'job' },
   { id: 'job_exotic', name: '엑조틱 (복서)', img: 'cat_exotic_boxer.png', cat: 'job' },
+  { id: 'job_exotic_champ', name: '엑조틱 (챔피언 복서)', img: 'cat_exotic_boxer_champ.png', cat: 'job' },
   { id: 'job_sphynx', name: '스핑크스 (이집트 주술사)', img: 'cat_sphynx_buff.png', cat: 'job' },
   { id: 'job_bengal', name: '벵갈 (누워서 찰싹찰싹)', img: 'cat_bengal_lounge_slap.png', cat: 'job' },
   { id: 'job_sigor', name: '시고르자브종 (서부 뼈총)', img: 'dog_sigor_gun1.png', cat: 'job' },
   { id: 'job_corgi', name: '웰시코기 (제빵사·골드)', img: 'dog_2_baker.png', cat: 'job' },
-  { id: 'job_bulldog', name: '프렌치불독 (헤비급 복서)', img: 'dog_5_boxer.png', cat: 'job' },
+  { id: 'job_bulldog_nobelt', name: '프렌치불독 (복서)', img: 'dog_5_boxer_nobelt.png', cat: 'job' },
+  { id: 'job_bulldog', name: '프렌치불독 (챔피언 복서)', img: 'dog_5_boxer.png', cat: 'job' },
   { id: 'job_collie', name: '보더콜리 (공대생 체크남방)', img: 'dog_ult_bordercollie.png', cat: 'job' },
 
   // 기본 고양이 진영 (12종)
