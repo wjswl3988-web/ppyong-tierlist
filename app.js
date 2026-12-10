@@ -4,6 +4,7 @@ export const CHARACTERS = [
   // ===== 🐱 고양이 진영 =====
   { id: 'ult_mainecoon', name: '메인쿤 (붕어빵 대포)', img: 'cat_mainecoon_step1.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_rusblue_empress', name: '러시안블루 (설원의 냉기 여제)', img: 'cat_rusblue_empress.png', side: 'cat', cat: 'mythic' },
+  { id: 'ult_cheese_double_champ', name: '치즈냥이 (무패의 태그팀 챔피언)', img: 'cat_cheese_double_champ.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_persian', name: '페르시안 (아라비아 술탄)', img: 'cat_ult_persian_sultan.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_savannah', name: '사바나캣 (아즈텍 전사)', img: 'cat_ult_savannah_aztec.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_sphynx', name: '스핑크스 (파라오 대주술사)', img: 'cat_ult_sphynx_pharaoh.png', side: 'cat', cat: 'mythic' },
@@ -34,6 +35,7 @@ export const CHARACTERS = [
 
   // ===== 🐶 강아지 진영 =====
   { id: 'ult_doberman', name: '도베르만 (야쿠자 이레즈미)', img: 'dog_ult_doberman_yakuza.png', side: 'dog', cat: 'mythic' },
+  { id: 'ult_bulldog_double_champ', name: '프렌치불독 (무패의 태그팀 챔피언)', img: 'dog_bulldog_double_champ.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_baekgu', name: '백구 (조선 대장군)', img: 'dog_ult_baekgu_general.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_husky', name: '허스키 (얼음 바이킹)', img: 'dog_ult_husky_viking.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_collie_mecha', name: '보더콜리 (레드&골드 메카)', img: 'dog_ult_bordercollie_mecha.png', side: 'dog', cat: 'mythic' },
@@ -117,8 +119,11 @@ function createDefaultState(preset = PRESET_GRADE) {
   const legendTier = tiers.find((t) => t.id === 't2');
   const placed = new Set();
   if (legendTier) {
-    legendTier.catItems.push('ult_rusblue_empress');
+    legendTier.catItems.push('ult_rusblue_empress', 'ult_cheese_double_champ');
+    legendTier.dogItems.push('ult_bulldog_double_champ');
     placed.add('ult_rusblue_empress');
+    placed.add('ult_cheese_double_champ');
+    placed.add('ult_bulldog_double_champ');
   }
   return {
     tiers,
@@ -146,8 +151,10 @@ function loadState() {
     const legendTier = parsed.tiers.find((t) => t.id === 't2' || t.name === '전설');
     for (const c of CHARACTERS) {
       if (!seen.has(c.id)) {
-        if (c.id === 'ult_rusblue_empress' && legendTier) {
+        if ((c.id === 'ult_rusblue_empress' || c.id === 'ult_cheese_double_champ') && legendTier) {
           legendTier.catItems.push(c.id);
+        } else if (c.id === 'ult_bulldog_double_champ' && legendTier) {
+          legendTier.dogItems.push(c.id);
         } else if (c.side === 'cat') {
           catPool.push(c.id);
         } else {
