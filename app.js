@@ -2,6 +2,7 @@ const STORAGE_KEY = 'ppyong_tierlist_v2_split';
 
 export const CHARACTERS = [
   // ===== 🐱 고양이 진영 =====
+  { id: 'ult_nero_wukong_trans', name: '검은고양이 네로 (제천대성)', img: 'cat_nero_wukong_trans.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_mainecoon', name: '메인쿤 (붕어빵 대포)', img: 'cat_mainecoon_step1.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_rusblue_empress', name: '러시안블루 (설원의 냉기 여제)', img: 'cat_rusblue_empress.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_cheese_double_champ', name: '치즈냥이 (무패의 태그팀 챔피언)', img: 'cat_cheese_double_champ.png', side: 'cat', cat: 'mythic' },
@@ -105,6 +106,7 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_shiba_samurai',
   'ult_sapsal_hwarang',
 ]);
+const AUTO_TRANS_CAT = new Set(['ult_nero_wukong_trans']);
 const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 
 let state = loadState();
@@ -149,6 +151,10 @@ function createDefaultState(preset = PRESET_GRADE) {
     }
   }
   if (transTier) {
+    for (const id of AUTO_TRANS_CAT) {
+      transTier.catItems.push(id);
+      placed.add(id);
+    }
     for (const id of AUTO_TRANS_DOG) {
       transTier.dogItems.push(id);
       placed.add(id);
@@ -187,6 +193,8 @@ function loadState() {
           legendTier.catItems.push(c.id);
         } else if (AUTO_LEGEND_DOG.has(c.id) && legendTier) {
           legendTier.dogItems.push(c.id);
+        } else if (AUTO_TRANS_CAT.has(c.id) && transTier) {
+          transTier.catItems.push(c.id);
         } else if (AUTO_TRANS_DOG.has(c.id) && transTier) {
           transTier.dogItems.push(c.id);
         } else if (c.side === 'cat') {
