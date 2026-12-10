@@ -9,15 +9,15 @@ body {
   color: #f3f5fc;
   font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   min-height: 100vh;
-  padding: 18px 16px 48px;
+  padding: 16px 14px 48px;
 }
 
 .page-wrap {
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 /* 상단 툴바 */
@@ -26,15 +26,15 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 16px;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
   background: #1c2135;
   border: 1.5px solid #2e3759;
 }
 
 .title-block h1 {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -49,12 +49,12 @@ body {
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .tool-btn {
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: 7px 11px;
+  border-radius: 9px;
   border: 1.5px solid #3c4870;
   background: #252d47;
   color: #e2e8f0;
@@ -93,21 +93,83 @@ body {
   background: rgba(239, 68, 68, 0.36);
 }
 
-/* 티어 보드 */
+/* 컬럼 헤더 */
+.board-col-header {
+  display: flex;
+  align-items: center;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  border: 2px solid #2d3654;
+  border-bottom: none;
+  background: #181e30;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.col-h-label {
+  width: 108px;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 9px 6px;
+  color: #94a3c7;
+  border-right: 1.5px solid #28304d;
+}
+
+.col-h-cat,
+.col-h-dog {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+}
+
+.col-h-cat {
+  background: rgba(244, 114, 182, 0.14);
+  color: #fbcfe8;
+  border-right: 2px solid #2d3654;
+}
+
+.col-h-dog {
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+.col-h-ctrl {
+  width: 40px;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 9px 4px;
+  font-size: 11px;
+  color: #94a3c7;
+  border-left: 1.5px solid #28304d;
+}
+
+.total-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+/* 2분할 티어 보드 */
 .tier-board {
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
+  border-radius: 0 0 12px 12px;
   overflow: hidden;
   border: 2px solid #2d3654;
   background: #181d2e;
+  margin-top: -12px;
 }
 
 .tier-row {
   display: flex;
-  min-height: 106px;
+  min-height: 104px;
   border-bottom: 2px solid #28304d;
-  transition: background 0.12s ease;
 }
 
 .tier-row:last-child {
@@ -115,17 +177,17 @@ body {
 }
 
 .tier-label-cell {
-  width: 112px;
+  width: 108px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  gap: 5px;
+  padding: 8px 6px;
   text-align: center;
   color: #111827;
   font-weight: 900;
-  position: relative;
 }
 
 .tier-name-input {
@@ -133,7 +195,7 @@ body {
   border: none;
   background: transparent;
   color: #111827;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
   text-align: center;
   outline: none;
@@ -141,8 +203,28 @@ body {
 }
 
 .tier-name-input:focus {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.4);
   border-radius: 6px;
+}
+
+.ratio-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fde047;
+}
+
+.ratio-pill.balanced {
+  background: #15803d;
+  color: #dcfce7;
+}
+
+.ratio-pill.empty {
+  background: rgba(15, 23, 42, 0.32);
+  color: #1e293b;
 }
 
 .tier-dropzone {
@@ -150,26 +232,34 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 8px;
-  padding: 10px;
-  min-height: 106px;
-  background: #1a2033;
+  gap: 7px;
+  padding: 9px;
+  min-height: 104px;
   transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tier-dropzone.cat-zone {
+  background: rgba(244, 114, 182, 0.055);
+  border-right: 2px solid #2d3654;
+}
+
+.tier-dropzone.dog-zone {
+  background: rgba(56, 189, 248, 0.055);
 }
 
 .tier-dropzone.drag-over,
 .pool-dropzone.drag-over {
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.18);
   box-shadow: inset 0 0 0 2px #38bdf8;
 }
 
 .tier-dropzone.tap-target {
   cursor: pointer;
-  background: rgba(250, 204, 21, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(250, 204, 21, 0.55);
 }
 
 .tier-controls {
-  width: 44px;
+  width: 40px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -182,13 +272,13 @@ body {
 }
 
 .tier-ctrl-btn {
-  width: 28px;
-  height: 24px;
+  width: 26px;
+  height: 23px;
   border-radius: 6px;
   border: 1px solid #354166;
   background: #1f2740;
   color: #cbd5f5;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -205,19 +295,18 @@ body {
 
 /* 캐릭터 카드 */
 .char-card {
-  width: 84px;
+  width: 78px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 6px 5px 5px;
-  border-radius: 12px;
+  gap: 3px;
+  padding: 5px 4px 4px;
+  border-radius: 11px;
   background: #ffffff;
   border: 2.5px solid #242238;
   cursor: grab;
   user-select: none;
   transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-  position: relative;
 }
 
 .char-card:hover {
@@ -242,15 +331,15 @@ body {
 }
 
 .char-card img {
-  width: 68px;
-  height: 68px;
+  width: 62px;
+  height: 62px;
   object-fit: contain;
   pointer-events: none;
   display: block;
 }
 
 .char-name {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   color: #1e293b;
   text-align: center;
@@ -264,16 +353,16 @@ body {
 }
 
 .hide-names .char-card {
-  width: 78px;
+  width: 72px;
   padding: 4px;
 }
 
-/* 캐릭터 풀 */
+/* 하단 2분할 캐릭터 풀 */
 .pool-section {
-  border-radius: 16px;
+  border-radius: 14px;
   background: #1c2135;
   border: 1.5px solid #2e3759;
-  padding: 14px 16px 18px;
+  padding: 12px 14px 16px;
 }
 
 .pool-header {
@@ -292,14 +381,14 @@ body {
 }
 
 .pool-title-wrap h2 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   color: #ffffff;
 }
 
 .pool-count {
-  font-size: 13px;
-  color: #7dd3fc;
+  font-size: 12px;
+  color: #94a3c7;
   font-weight: 700;
 }
 
@@ -319,7 +408,7 @@ body {
 }
 
 .filter-tab {
-  padding: 6px 11px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1.5px solid #354166;
   background: #232b45;
@@ -335,18 +424,52 @@ body {
   color: #ffffff;
 }
 
+.split-pools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.side-pool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.side-pool-title {
+  font-size: 13px;
+  font-weight: 800;
+  padding-left: 4px;
+}
+
+.cat-pool-box .side-pool-title {
+  color: #fbcfe8;
+}
+
+.dog-pool-box .side-pool-title {
+  color: #bae6fd;
+}
+
 .pool-dropzone {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  align-content: flex-start;
+  gap: 8px;
   min-height: 112px;
-  padding: 12px;
+  padding: 10px;
   border-radius: 12px;
   background: #141929;
   border: 1.5px dashed #354166;
 }
 
-/* 토스트 */
+.cat-pool-box .pool-dropzone {
+  border-color: rgba(244, 114, 182, 0.45);
+}
+
+.dog-pool-box .pool-dropzone {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
@@ -366,41 +489,36 @@ body {
   display: none !important;
 }
 
-@media (max-width: 640px) {
-  body {
-    padding: 10px 8px 36px;
+@media (max-width: 720px) {
+  .split-pools {
+    grid-template-columns: 1fr;
   }
 
+  .col-h-label,
   .tier-label-cell {
-    width: 74px;
-    padding: 4px;
+    width: 72px;
   }
 
   .tier-name-input {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .char-card {
-    width: 68px;
+    width: 62px;
     padding: 4px 3px;
   }
 
   .char-card img {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
   }
 
   .char-name {
-    font-size: 9px;
+    font-size: 8.5px;
   }
 
+  .col-h-ctrl,
   .tier-controls {
-    width: 34px;
-  }
-
-  .tier-ctrl-btn {
-    width: 24px;
-    height: 22px;
-    font-size: 10px;
+    width: 30px;
   }
 }

@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>냥아치 &amp; 개야치 · 캐릭터 티어리스트</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>냥아치 vs 개야치 · 고양이/강아지 2분할 티어리스트</title>
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body>
   <div class="page-wrap">
     <!-- 헤더 & 툴바 -->
     <header class="topbar">
       <div class="title-block">
-        <h1>냥아치 &amp; 개야치 · 캐릭터 티어리스트</h1>
-        <p class="subtitle">드래그 앤 드롭하거나 카드를 클릭한 뒤 티어 행을 눌러 배치하세요 (티어 이름 클릭 시 직접 수정 가능)</p>
+        <h1>🐱 고양이 vs 🐶 강아지 · 2분할 티어리스트</h1>
+        <p class="subtitle">각 티어의 고양이·강아지 비율을 한눈에 맞추세요 (드래그 또는 카드 클릭 → 티어 클릭 시 진영에 맞게 자동 배치)</p>
       </div>
       <div class="toolbar">
-        <button type="button" class="tool-btn" id="btn-preset-grade">등급 프리셋 (일반~신화)</button>
+        <button type="button" class="tool-btn" id="btn-preset-grade">등급 프리셋 (신화~일반)</button>
         <button type="button" class="tool-btn" id="btn-preset-sabcd">S~D 프리셋</button>
         <button type="button" class="tool-btn" id="btn-add-tier">+ 티어 추가</button>
         <button type="button" class="tool-btn primary" id="btn-export-png">PNG 이미지 저장</button>
@@ -24,14 +24,22 @@
       </div>
     </header>
 
-    <!-- 티어 보드 -->
+    <!-- 컬럼 헤더 -->
+    <div class="board-col-header">
+      <div class="col-h-label">티어 / 비율</div>
+      <div class="col-h-cat">🐱 고양이 진영 <span class="total-badge" id="total-cat-placed">0</span></div>
+      <div class="col-h-dog">🐶 강아지 진영 <span class="total-badge" id="total-dog-placed">0</span></div>
+      <div class="col-h-ctrl">관리</div>
+    </div>
+
+    <!-- 2분할 티어 보드 -->
     <section class="tier-board" id="tier-board"></section>
 
-    <!-- 미배치 캐릭터 풀 -->
+    <!-- 하단 2분할 캐릭터 풀 -->
     <section class="pool-section">
       <div class="pool-header">
         <div class="pool-title-wrap">
-          <h2>캐릭터 풀 <span class="pool-count" id="pool-count"></span></h2>
+          <h2>미배치 캐릭터 풀</h2>
           <label class="toggle-names">
             <input type="checkbox" id="chk-show-names" checked />
             <span>이름 표시</span>
@@ -39,20 +47,28 @@
         </div>
         <div class="filter-tabs" id="filter-tabs">
           <button type="button" class="filter-tab active" data-filter="all">전체</button>
-          <button type="button" class="filter-tab" data-filter="mythic">궁극 진화 (10)</button>
-          <button type="button" class="filter-tab" data-filter="job">직업·장비 (12)</button>
-          <button type="button" class="filter-tab" data-filter="cat">기본 고양이 (12)</button>
-          <button type="button" class="filter-tab" data-filter="dog">기본 강아지 (11)</button>
-          <button type="button" class="filter-tab" data-filter="etc">주인공·적 (6)</button>
+          <button type="button" class="filter-tab" data-filter="mythic">궁극·메가</button>
+          <button type="button" class="filter-tab" data-filter="job">직업·장비</button>
+          <button type="button" class="filter-tab" data-filter="base">기본 2등신</button>
+          <button type="button" class="filter-tab" data-filter="etc">주인공·적</button>
         </div>
       </div>
-      <div class="pool-dropzone" id="unranked-pool" data-tier-id="pool"></div>
+
+      <div class="split-pools">
+        <div class="side-pool cat-pool-box">
+          <div class="side-pool-title">🐱 고양이 풀 <span class="pool-count" id="cat-pool-count"></span></div>
+          <div class="pool-dropzone" id="cat-pool" data-tier-id="pool" data-side="cat"></div>
+        </div>
+        <div class="side-pool dog-pool-box">
+          <div class="side-pool-title">🐶 강아지 풀 <span class="pool-count" id="dog-pool-count"></span></div>
+          <div class="pool-dropzone" id="dog-pool" data-tier-id="pool" data-side="dog"></div>
+        </div>
+      </div>
     </section>
   </div>
 
-  <!-- 토스트 알림 -->
   <div class="toast hidden" id="toast"></div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
