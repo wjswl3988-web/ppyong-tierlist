@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>냥아치 vs 개야치 · 고양이/강아지 2분할 티어리스트</title>
-  <link rel="stylesheet" href="./style.css?v=4" />
+  <title>냥아치 vs 개야치 · 2분할 티어 &amp; 조합식 보드</title>
+  <link rel="stylesheet" href="./style.css?v=5" />
 </head>
 <body>
   <div class="page-wrap">
     <!-- 헤더 & 툴바 -->
     <header class="topbar">
       <div class="title-block">
-        <h1>🐱 고양이 vs 🐶 강아지 · 2분할 티어리스트</h1>
-        <p class="subtitle">각 티어의 고양이·강아지 비율을 한눈에 맞추세요 (드래그 또는 카드 클릭 → 티어 클릭 시 진영에 맞게 자동 배치)</p>
+        <h1>🐱 고양이 vs 🐶 강아지 · 2분할 티어 &amp; 조합식 보드</h1>
+        <p class="subtitle">카드 우상단 <b>+조합</b> 버튼으로 재료(예: 턱시도×3)를 달아두세요 · 드래그 또는 클릭으로 티어 배치</p>
       </div>
       <div class="toolbar">
         <button type="button" class="tool-btn" id="btn-preset-grade">등급 프리셋 (신화~일반)</button>
@@ -20,7 +20,7 @@
         <button type="button" class="tool-btn" id="btn-add-tier">+ 티어 추가</button>
         <button type="button" class="tool-btn primary" id="btn-export-png">PNG 이미지 저장</button>
         <button type="button" class="tool-btn" id="btn-copy-text">텍스트 복사</button>
-        <button type="button" class="tool-btn danger" id="btn-reset">초기화</button>
+        <button type="button" class="tool-btn danger" id="btn-reset">배치 초기화</button>
       </div>
     </header>
 
@@ -67,8 +67,45 @@
     </section>
   </div>
 
+  <!-- 조합식 편집 모달 -->
+  <div class="recipe-overlay hidden" id="recipe-overlay">
+    <div class="recipe-modal">
+      <div class="recipe-modal-header">
+        <div class="recipe-target-info">
+          <img id="recipe-target-img" src="" alt="" />
+          <div>
+            <h3 id="recipe-target-name">캐릭터 이름</h3>
+            <p class="recipe-modal-sub">아래 재료 캐릭터를 클릭해 조합식에 추가하세요 (같은 재료 재클릭 시 ×2, ×3 증가)</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-recipe-close">✕</button>
+      </div>
+
+      <!-- 현재 조합식 리스트 -->
+      <div class="recipe-current-box">
+        <div class="recipe-current-label">현재 조합식</div>
+        <div class="recipe-current-list" id="recipe-current-list"></div>
+      </div>
+
+      <!-- 재료 선택 필터 & 그리드 -->
+      <div class="recipe-picker-header">
+        <span>재료 선택</span>
+        <div class="recipe-side-tabs" id="recipe-side-tabs">
+          <button type="button" class="rside-tab active" data-rside="same">같은 진영</button>
+          <button type="button" class="rside-tab" data-rside="all">전체</button>
+        </div>
+      </div>
+      <div class="recipe-picker-grid" id="recipe-picker-grid"></div>
+
+      <div class="recipe-modal-footer">
+        <button type="button" class="tool-btn danger" id="btn-recipe-clear">조합식 비우기</button>
+        <button type="button" class="tool-btn primary" id="btn-recipe-done">저장 완료</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast"></div>
 
-  <script type="module" src="./app.js?v=4"></script>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
