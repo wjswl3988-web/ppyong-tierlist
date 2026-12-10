@@ -84,42 +84,7 @@ const PRESET_SABCD = [
 ];
 
 const EXTRA_COLORS = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#94a3b8'];
-
-// Stage 5 확정 조합식 (기본값: 기존 사용자 편집이 없는 카드에만 자동 주입)
-const DEFAULT_RECIPES = {
-  cat_bengal: [{ id: 'cat_4', count: 2 }, { id: 'cat_8', count: 1 }],
-  dog_6: [{ id: 'dog_4', count: 2 }, { id: 'dog_2', count: 1 }],
-  dog_husky_base: [{ id: 'dog_6', count: 2 }, { id: 'dog_4', count: 1 }],
-  ult_rusblue_empress: [{ id: 'job_rusblue', count: 1 }, { id: 'cat_5', count: 1 }, { id: 'cat_8', count: 1 }],
-  ult_mainecoon: [
-    { id: 'cat_mainecoon_base', count: 1 },
-    { id: 'cat_5', count: 3 },
-    { id: 'job_exotic_champ', count: 3 },
-    { id: 'job_scottish', count: 1 },
-  ],
-  ult_doberman: [
-    { id: 'dog_doberman_base', count: 1 },
-    { id: 'dog_husky_base', count: 1 },
-    { id: 'job_bulldog', count: 3 },
-    { id: 'job_collie', count: 3 },
-  ],
-  ult_husky: [{ id: 'job_rusblue', count: 1 }, { id: 'dog_husky_base', count: 1 }],
-  ult_savannah: [{ id: 'dog_7', count: 1 }, { id: 'cat_savannah_base', count: 1 }],
-  ult_baekgu: [{ id: 'cat_savannah_base', count: 1 }, { id: 'dog_7', count: 1 }],
-  ult_tuxedo_007: [{ id: 'job_sigor', count: 1 }, { id: 'job_tuxedo', count: 1 }],
-  ult_persian: [{ id: 'ult_rusblue_empress', count: 1 }, { id: 'cat_5', count: 1 }],
-  ult_sphynx: [{ id: 'job_collie', count: 1 }, { id: 'cat_6_base', count: 1 }],
-  ult_collie_mecha: [{ id: 'cat_mainecoon_base', count: 1 }, { id: 'job_collie', count: 1 }],
-  ult_sigor_sheriff: [{ id: 'job_exotic_champ', count: 1 }, { id: 'dog_sigor', count: 1 }],
-};
-
-function cloneDefaultRecipes() {
-  const out = {};
-  for (const [k, list] of Object.entries(DEFAULT_RECIPES)) {
-    out[k] = list.map((it) => ({ ...it }));
-  }
-  return out;
-}
+const RECIPES_CLEARED_FLAG = 'ppyong_tierlist_recipes_cleared_v7';
 
 let state = loadState();
 let currentFilter = 'all';
@@ -159,7 +124,7 @@ function createDefaultState(preset = PRESET_GRADE) {
     tiers,
     catPool: CHARACTERS.filter((c) => c.side === 'cat' && !placed.has(c.id)).map((c) => c.id),
     dogPool: CHARACTERS.filter((c) => c.side === 'dog' && !placed.has(c.id)).map((c) => c.id),
-    recipes: cloneDefaultRecipes(), // { [charId]: [{ id: ingredientCharId, count: number }] }
+    recipes: {}, // { [charId]: [{ id: ingredientCharId, count: number }] }
   };
 }
 
@@ -191,11 +156,11 @@ function loadState() {
       }
     }
 
-    const recipes = parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {};
-    for (const [k, list] of Object.entries(DEFAULT_RECIPES)) {
-      if (!Array.isArray(recipes[k]) || recipes[k].length === 0) {
-        recipes[k] = list.map((it) => ({ ...it }));
-      }
+    let recipes = parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {};
+    if (!localStorage.getItem(RECIPES_CLEARED_FLAG)) {
+      recipes = {};
+      localStorage.setItem(RECIPES_CLEARED_FLAG, '1');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tiers: parsed.tiers, catPool, dogPool, recipes }));
     }
     return { tiers: parsed.tiers, catPool, dogPool, recipes };
   } catch {
