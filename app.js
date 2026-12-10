@@ -94,6 +94,19 @@ const PRESET_SABCD = [
 const EXTRA_COLORS = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#94a3b8'];
 const RECIPES_CLEARED_FLAG = 'ppyong_tierlist_recipes_cleared_v7';
 
+const AUTO_LEGEND_CAT = new Set([
+  'ult_rusblue_empress',
+  'ult_cheese_double_champ',
+  'ult_bengal_ninja',
+  'ult_calico_drunken',
+]);
+const AUTO_LEGEND_DOG = new Set([
+  'ult_bulldog_double_champ',
+  'ult_shiba_samurai',
+  'ult_sapsal_hwarang',
+]);
+const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
+
 let state = loadState();
 let currentFilter = 'all';
 let draggedCharId = null;
@@ -119,19 +132,6 @@ const recipeTargetImg = document.getElementById('recipe-target-img');
 const recipeTargetName = document.getElementById('recipe-target-name');
 const recipeCurrentList = document.getElementById('recipe-current-list');
 const recipePickerGrid = document.getElementById('recipe-picker-grid');
-
-const AUTO_LEGEND_CAT = new Set([
-  'ult_rusblue_empress',
-  'ult_cheese_double_champ',
-  'ult_bengal_ninja',
-  'ult_calico_drunken',
-]);
-const AUTO_LEGEND_DOG = new Set([
-  'ult_bulldog_double_champ',
-  'ult_shiba_samurai',
-  'ult_sapsal_hwarang',
-]);
-const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 
 function createDefaultState(preset = PRESET_GRADE) {
   const tiers = preset.map((t) => ({ ...t, catItems: [], dogItems: [] }));
