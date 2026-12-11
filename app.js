@@ -113,32 +113,6 @@ const AUTO_LEGEND_DOG = new Set([
 const AUTO_TRANS_CAT = new Set(['ult_nero_wukong_trans']);
 const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 
-let state = loadState();
-let currentFilter = 'all';
-let draggedCharId = null;
-let selectedCharId = null;
-
-// 조합식 편집 모달 상태
-let editingRecipeCharId = null;
-let recipePickerSide = 'same';
-
-const tierBoardEl = document.getElementById('tier-board');
-const catPoolEl = document.getElementById('cat-pool');
-const dogPoolEl = document.getElementById('dog-pool');
-const catPoolCountEl = document.getElementById('cat-pool-count');
-const dogPoolCountEl = document.getElementById('dog-pool-count');
-const totalCatPlacedEl = document.getElementById('total-cat-placed');
-const totalDogPlacedEl = document.getElementById('total-dog-placed');
-const chkShowNames = document.getElementById('chk-show-names');
-const toastEl = document.getElementById('toast');
-
-// 모달 DOM
-const recipeOverlay = document.getElementById('recipe-overlay');
-const recipeTargetImg = document.getElementById('recipe-target-img');
-const recipeTargetName = document.getElementById('recipe-target-name');
-const recipeCurrentList = document.getElementById('recipe-current-list');
-const recipePickerGrid = document.getElementById('recipe-picker-grid');
-
 // 기본 배치 (텍스트 복사로 받은 최신 보드). 순서 = 화면 표시 순서
 const DEFAULT_LAYOUT = {
   t0: {
@@ -166,6 +140,62 @@ const DEFAULT_LAYOUT = {
     dog: ['dog_sigor', 'dog_4', 'dog_5', 'dog_2', 'dog_3'],
   },
 };
+
+// 기본 조합식 (기획서 기준). { 완성 캐릭터: [[재료 id, 수량], ...] }
+const DEFAULT_RECIPES = {
+  // 희귀: 기본 3마리 합성
+  job_tuxedo: [['cat_tuxedo', 3]],
+  job_scottish: [['cat_1', 3]],
+  job_exotic: [['cat_8', 3]],
+  cat_3: [['cat_tuxedo', 1], ['cat_8', 2]],
+  cat_bengal: [['cat_tuxedo', 2], ['cat_8', 1]],
+  job_sigor: [['dog_sigor', 3]],
+  job_corgi: [['dog_2', 3]],
+  job_bulldog_nobelt: [['dog_5', 3]],
+  dog_6: [['dog_sigor', 1], ['dog_5', 2]],
+  dog_1: [['dog_sigor', 2], ['dog_5', 1]],
+  // 신화: 특수 조합
+  ult_mainecoon: [['cat_4', 5], ['cat_mainecoon_base', 1]],
+  ult_doberman: [['dog_4', 5], ['dog_doberman_base', 1]],
+  // 초월: 빌드업 (보조 재료는 미정)
+  ult_sphynx_sun_pharaoh: [['job_sphynx', 1], ['ult_calico_drunken', 1]],
+  ult_collie_mecha: [['job_collie', 1], ['ult_retriever', 1]],
+};
+
+function buildDefaultRecipes() {
+  const out = {};
+  for (const [target, ings] of Object.entries(DEFAULT_RECIPES)) {
+    if (!CHAR_MAP[target]) continue;
+    out[target] = ings.filter(([id]) => CHAR_MAP[id]).map(([id, count]) => ({ id, count }));
+  }
+  return out;
+}
+
+let state = loadState();
+let currentFilter = 'all';
+let draggedCharId = null;
+let selectedCharId = null;
+
+// 조합식 편집 모달 상태
+let editingRecipeCharId = null;
+let recipePickerSide = 'same';
+
+const tierBoardEl = document.getElementById('tier-board');
+const catPoolEl = document.getElementById('cat-pool');
+const dogPoolEl = document.getElementById('dog-pool');
+const catPoolCountEl = document.getElementById('cat-pool-count');
+const dogPoolCountEl = document.getElementById('dog-pool-count');
+const totalCatPlacedEl = document.getElementById('total-cat-placed');
+const totalDogPlacedEl = document.getElementById('total-dog-placed');
+const chkShowNames = document.getElementById('chk-show-names');
+const toastEl = document.getElementById('toast');
+
+// 모달 DOM
+const recipeOverlay = document.getElementById('recipe-overlay');
+const recipeTargetImg = document.getElementById('recipe-target-img');
+const recipeTargetName = document.getElementById('recipe-target-name');
+const recipeCurrentList = document.getElementById('recipe-current-list');
+const recipePickerGrid = document.getElementById('recipe-picker-grid');
 
 function createDefaultState(preset = PRESET_GRADE) {
   const tiers = preset.map((t) => ({ ...t, catItems: [], dogItems: [] }));
