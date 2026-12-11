@@ -76,11 +76,11 @@ export const CHARACTERS = [
 const CHAR_MAP = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));
 
 const PRESET_GRADE = [
-  { id: 't0', name: '초월', color: '#ff4d4f' },
+  { id: 't0', name: '초월', color: '#f472b6' },
   { id: 't1', name: '신화', color: '#facc15' },
   { id: 't2', name: '전설', color: '#fb923c' },
   { id: 't3', name: '영웅', color: '#c084fc' },
-  { id: 't4', name: '희귀', color: '#38bdf8' },
+  { id: 't4', name: '희귀', color: '#f472b6' },
   { id: 't5', name: '일반', color: '#cbd5e1' },
 ];
 
@@ -135,30 +135,43 @@ const recipeTargetName = document.getElementById('recipe-target-name');
 const recipeCurrentList = document.getElementById('recipe-current-list');
 const recipePickerGrid = document.getElementById('recipe-picker-grid');
 
+// 기본 배치 (스크린샷 기준 최신 보드). 순서 = 화면 표시 순서
+const DEFAULT_LAYOUT = {
+  t0: {
+    cat: ['ult_nero_wukong_trans', 'hero_nyang'],
+    dog: ['ult_sapsal_hwarang_trans', 'hero_gae'],
+  },
+  t1: {
+    cat: ['ult_tuxedo_007', 'ult_sphynx', 'ult_rusblue_empress', 'ult_bengal_ninja', 'ult_savannah', 'ult_persian', 'ult_mainecoon'],
+    dog: ['ult_sigor_sheriff', 'ult_collie_mecha', 'ult_husky', 'ult_shiba_samurai', 'ult_baekgu', 'ult_doberman'],
+  },
+  t2: {
+    cat: ['ult_cheese_double_champ', 'ult_calico_drunken'],
+    dog: ['ult_bulldog_double_champ'],
+  },
+  t3: {
+    cat: ['job_exotic_champ', 'cat_savannah_base', 'job_sphynx', 'cat_mainecoon_base', 'job_rusblue'],
+    dog: ['job_bulldog', 'dog_7', 'job_collie', 'dog_doberman_base', 'dog_husky_base'],
+  },
+  t4: {
+    cat: ['job_tuxedo', 'job_scottish', 'job_exotic', 'cat_3', 'cat_bengal', 'cat_2'],
+    dog: ['job_sigor', 'job_corgi', 'job_bulldog_nobelt', 'dog_6', 'dog_1', 'dog_3'],
+  },
+  t5: {
+    cat: ['cat_tuxedo', 'cat_8', 'cat_4', 'cat_1'],
+    dog: ['dog_sigor', 'dog_5', 'dog_4', 'dog_2'],
+  },
+};
+
 function createDefaultState(preset = PRESET_GRADE) {
   const tiers = preset.map((t) => ({ ...t, catItems: [], dogItems: [] }));
-  const transTier = tiers.find((t) => t.id === 't0' || t.name === '초월');
-  const legendTier = tiers.find((t) => t.id === 't2' || t.name === '전설');
   const placed = new Set();
-  if (legendTier) {
-    for (const id of AUTO_LEGEND_CAT) {
-      legendTier.catItems.push(id);
-      placed.add(id);
-    }
-    for (const id of AUTO_LEGEND_DOG) {
-      legendTier.dogItems.push(id);
-      placed.add(id);
-    }
-  }
-  if (transTier) {
-    for (const id of AUTO_TRANS_CAT) {
-      transTier.catItems.push(id);
-      placed.add(id);
-    }
-    for (const id of AUTO_TRANS_DOG) {
-      transTier.dogItems.push(id);
-      placed.add(id);
-    }
+  for (const t of tiers) {
+    const lay = DEFAULT_LAYOUT[t.id];
+    if (!lay) continue;
+    t.catItems = lay.cat.filter((id) => CHAR_MAP[id]?.side === 'cat');
+    t.dogItems = lay.dog.filter((id) => CHAR_MAP[id]?.side === 'dog');
+    [...t.catItems, ...t.dogItems].forEach((id) => placed.add(id));
   }
   return {
     tiers,
