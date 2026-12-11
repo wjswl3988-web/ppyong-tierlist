@@ -13,7 +13,9 @@ export const CHARACTERS = [
   { id: 'ult_sphynx', name: '스핑크스 (파라오 대주술사)', img: 'cat_ult_sphynx_pharaoh.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_tuxedo_007', name: '턱시도 (007 비밀요원)', img: 'cat_ult_tuxedo_007.png', side: 'cat', cat: 'mythic' },
 
-  { id: 'job_tuxedo', name: '턱시도 (007 생선총)', img: 'cat_tuxedo_gun1.png', side: 'cat', cat: 'job' },
+  { id: 'ult_sphynx_sun_pharaoh', name: '스핑크스 (태양신 파라오)', img: 'cat_sphynx_sun_pharaoh.png', side: 'cat', cat: 'mythic' },
+
+  { id: 'job_tuxedo', name: '턱시도 (007 보급 생선총)', img: 'cat_tuxedo_gun1.png', side: 'cat', cat: 'job' },
   { id: 'job_scottish', name: '스코티시 (낚시꾼·골드)', img: 'cat_1_fisher.png', side: 'cat', cat: 'job' },
   { id: 'job_rusblue', name: '러시안블루 (얼음 마법사)', img: 'cat_3_ice.png', side: 'cat', cat: 'job' },
   { id: 'job_exotic', name: '엑조틱 (복서)', img: 'cat_exotic_boxer.png', side: 'cat', cat: 'job' },
@@ -47,7 +49,9 @@ export const CHARACTERS = [
   { id: 'ult_collie_mecha', name: '보더콜리 (레드&골드 메카)', img: 'dog_ult_bordercollie_mecha.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_sigor_sheriff', name: '시고르자브종 (서부 보안관)', img: 'dog_ult_sigor_sheriff.png', side: 'dog', cat: 'mythic' },
 
-  { id: 'job_sigor', name: '시고르자브종 (서부 뼈총)', img: 'dog_sigor_gun1.png', side: 'dog', cat: 'job' },
+  { id: 'ult_retriever', name: '리트리버 (초월 키카드)', img: 'dog_retriever.png', side: 'dog', cat: 'mythic' },
+
+  { id: 'job_sigor', name: '시고르자브종 (서부 낡은 뼈총)', img: 'dog_sigor_gun1.png', side: 'dog', cat: 'job' },
   { id: 'job_corgi', name: '웰시코기 (제빵사·골드)', img: 'dog_2_baker.png', side: 'dog', cat: 'job' },
   { id: 'job_bulldog_nobelt', name: '프렌치불독 (복서)', img: 'dog_5_boxer_nobelt.png', side: 'dog', cat: 'job' },
   { id: 'job_bulldog', name: '프렌치불독 (챔피언 복서)', img: 'dog_5_boxer.png', side: 'dog', cat: 'job' },
@@ -163,6 +167,36 @@ const DEFAULT_LAYOUT = {
   },
 };
 
+// 기본 조합식 (기획서 기준). { 완성 캐릭터: [[재료 id, 수량], ...] }
+const DEFAULT_RECIPES = {
+  // 희귀: 기본 3마리 합성
+  job_tuxedo: [['cat_tuxedo', 3]],
+  job_scottish: [['cat_1', 3]],
+  job_exotic: [['cat_8', 3]],
+  cat_3: [['cat_tuxedo', 1], ['cat_8', 2]],
+  cat_bengal: [['cat_tuxedo', 2], ['cat_8', 1]],
+  job_sigor: [['dog_sigor', 3]],
+  job_corgi: [['dog_2', 3]],
+  job_bulldog_nobelt: [['dog_5', 3]],
+  dog_6: [['dog_sigor', 1], ['dog_5', 2]],
+  dog_1: [['dog_sigor', 2], ['dog_5', 1]],
+  // 신화: 특수 조합
+  ult_mainecoon: [['cat_4', 5], ['cat_mainecoon_base', 1]],
+  ult_doberman: [['dog_4', 5], ['dog_doberman_base', 1]],
+  // 초월: 빌드업 (보조 재료는 미정)
+  ult_sphynx_sun_pharaoh: [['job_sphynx', 1], ['ult_calico_drunken', 1]],
+  ult_collie_mecha: [['job_collie', 1], ['ult_retriever', 1]],
+};
+
+function buildDefaultRecipes() {
+  const out = {};
+  for (const [target, ings] of Object.entries(DEFAULT_RECIPES)) {
+    if (!CHAR_MAP[target]) continue;
+    out[target] = ings.filter(([id]) => CHAR_MAP[id]).map(([id, count]) => ({ id, count }));
+  }
+  return out;
+}
+
 function createDefaultState(preset = PRESET_GRADE) {
   const tiers = preset.map((t) => ({ ...t, catItems: [], dogItems: [] }));
   const placed = new Set();
@@ -177,7 +211,7 @@ function createDefaultState(preset = PRESET_GRADE) {
     tiers,
     catPool: CHARACTERS.filter((c) => c.side === 'cat' && !placed.has(c.id)).map((c) => c.id),
     dogPool: CHARACTERS.filter((c) => c.side === 'dog' && !placed.has(c.id)).map((c) => c.id),
-    recipes: {}, // { [charId]: [{ id: ingredientCharId, count: number }] }
+    recipes: buildDefaultRecipes(), // { [charId]: [{ id: ingredientCharId, count: number }] }
   };
 }
 
