@@ -8,6 +8,8 @@ export const CHARACTERS = [
   { id: 'ult_cheese_double_champ', name: '치즈냥이 (무패의 태그팀 챔피언)', img: 'cat_cheese_double_champ.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_bengal_ninja', name: '벵갈 (그림자 닌자)', img: 'cat_bengal_ninja.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_calico_drunken', name: '삼색이 (소림 취권사부)', img: 'cat_calico_drunken.png', side: 'cat', cat: 'mythic' },
+  { id: 'ult_tuxedo_007_new', name: '턱시도 (007 비밀요원·신규)', img: 'cat_mythic_tuxedo_007_new.png', side: 'cat', cat: 'mythic' },
+  { id: 'ult_bengal_ninja_new', name: '벵갈 (그림자 닌자·신규)', img: 'cat_mythic_bengal_ninja_new.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_persian', name: '페르시안 (아라비아 술탄)', img: 'cat_ult_persian_sultan.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_savannah', name: '사바나캣 (아즈텍 전사)', img: 'cat_ult_savannah_aztec.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_sphynx', name: '스핑크스 (파라오 대주술사)', img: 'cat_ult_sphynx_pharaoh.png', side: 'cat', cat: 'mythic' },
@@ -47,6 +49,8 @@ export const CHARACTERS = [
   { id: 'ult_baekgu', name: '백구 (조선 대장군)', img: 'dog_ult_baekgu_general.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_husky', name: '허스키 (얼음 바이킹)', img: 'dog_ult_husky_viking.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_collie_mecha', name: '보더콜리 (레드&골드 메카)', img: 'dog_ult_bordercollie_mecha.png', side: 'dog', cat: 'mythic' },
+  { id: 'ult_sigor_sheriff_new', name: '시고르자브종 (서부 보안관·신규)', img: 'dog_mythic_sigor_sheriff_new.png', side: 'dog', cat: 'mythic' },
+  { id: 'ult_collie_golden_mecha', name: '보더콜리 (골든 메카)', img: 'dog_mythic_collie_golden_mecha.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_sigor_sheriff', name: '시고르자브종 (서부 보안관)', img: 'dog_ult_sigor_sheriff.png', side: 'dog', cat: 'mythic' },
 
   { id: 'ult_retriever', name: '리트리버 (초월 키카드)', img: 'dog_retriever.png', side: 'dog', cat: 'mythic' },
@@ -159,7 +163,7 @@ const DEFAULT_RECIPES = {
   ult_doberman: [['dog_4', 5], ['dog_doberman_base', 1]],
   // 초월: 빌드업 (보조 재료는 미정)
   ult_sphynx_sun_pharaoh: [['job_sphynx', 1], ['ult_calico_drunken', 1]],
-  ult_collie_mecha: [['job_collie', 1], ['ult_retriever', 1]],
+  ult_collie_golden_mecha: [['job_collie', 1], ['ult_retriever', 1]],
 };
 
 function buildDefaultRecipes() {
