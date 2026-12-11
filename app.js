@@ -129,7 +129,7 @@ const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 // 기본 배치 (텍스트 복사로 받은 최신 보드). 순서 = 화면 표시 순서
 const DEFAULT_LAYOUT = {
   t0: {
-    cat: ['ult_nero_wukong_trans'],
+    cat: ['ult_nero_wukong_trans', 'ult_sphynx_sun_pharaoh'],
     dog: ['ult_sapsal_hwarang_trans'],
   },
   t1: {
