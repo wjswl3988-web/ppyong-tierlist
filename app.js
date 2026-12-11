@@ -10,6 +10,7 @@ export const CHARACTERS = [
   { id: 'ult_calico_drunken', name: '삼색이 (소림 취권사부)', img: 'cat_calico_drunken.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_tuxedo_007_new', name: '턱시도 (007 비밀요원·신규)', img: 'cat_mythic_tuxedo_007_new.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_bengal_ninja_new', name: '벵갈 (그림자 닌자·신규)', img: 'cat_mythic_bengal_ninja_new.png', side: 'cat', cat: 'mythic' },
+  { id: 'ult_calico_gold', name: '삼색이 (황금 복고양이)', img: 'cat_mythic_calico_gold_fortune.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_persian', name: '페르시안 (아라비아 술탄)', img: 'cat_ult_persian_sultan.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_savannah', name: '사바나캣 (아즈텍 전사)', img: 'cat_ult_savannah_aztec.png', side: 'cat', cat: 'mythic' },
   { id: 'ult_sphynx', name: '스핑크스 (파라오 대주술사)', img: 'cat_ult_sphynx_pharaoh.png', side: 'cat', cat: 'mythic' },
@@ -24,6 +25,9 @@ export const CHARACTERS = [
   { id: 'job_exotic_champ', name: '엑조틱 (챔피언 복서)', img: 'cat_exotic_boxer_champ.png', side: 'cat', cat: 'job' },
   { id: 'job_sphynx', name: '스핑크스 (이집트 주술사)', img: 'cat_sphynx_buff.png', side: 'cat', cat: 'job' },
   { id: 'job_bengal', name: '벵갈 (누워서 찰싹찰싹)', img: 'cat_bengal_lounge_slap.png', side: 'cat', cat: 'job' },
+
+  { id: 'job_abyssinian', name: '아비시니안 (천재 소년탐정)', img: 'cat_job_abyssinian_detective.png', side: 'cat', cat: 'job' },
+  { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
   { id: 'cat_2', name: '샴 고양이', img: 'cat_2.png', side: 'cat', cat: 'base' },
@@ -53,13 +57,17 @@ export const CHARACTERS = [
   { id: 'ult_collie_golden_mecha', name: '보더콜리 (골든 메카)', img: 'dog_mythic_collie_golden_mecha.png', side: 'dog', cat: 'mythic' },
   { id: 'ult_sigor_sheriff', name: '시고르자브종 (서부 보안관)', img: 'dog_ult_sigor_sheriff.png', side: 'dog', cat: 'mythic' },
 
-  { id: 'ult_retriever', name: '리트리버 (초월 키카드)', img: 'dog_retriever.png', side: 'dog', cat: 'mythic' },
+  { id: 'ult_retriever', name: '골든 리트리버 (황금 거물)', img: 'dog_retriever.png', side: 'dog', cat: 'mythic' },
 
   { id: 'job_sigor', name: '시고르자브종 (서부 낡은 뼈총)', img: 'dog_sigor_gun1.png', side: 'dog', cat: 'job' },
   { id: 'job_corgi', name: '웰시코기 (제빵사·골드)', img: 'dog_2_baker.png', side: 'dog', cat: 'job' },
   { id: 'job_bulldog_nobelt', name: '프렌치불독 (복서)', img: 'dog_5_boxer_nobelt.png', side: 'dog', cat: 'job' },
   { id: 'job_bulldog', name: '프렌치불독 (챔피언 복서)', img: 'dog_5_boxer.png', side: 'dog', cat: 'job' },
   { id: 'job_collie', name: '보더콜리 (공대생 체크남방)', img: 'dog_ult_bordercollie.png', side: 'dog', cat: 'job' },
+
+  { id: 'job_bloodhound', name: '블러드하운드 (명탐정 셜록)', img: 'dog_job_bloodhound_sherlock.png', side: 'dog', cat: 'job' },
+  { id: 'job_dalmatian', name: '달마시안 (불도저 소방관)', img: 'dog_job_dalmatian_firefighter.png', side: 'dog', cat: 'job' },
+  { id: 'job_bichon_napoleon', name: '비숑 (나폴레옹 제독)', img: 'dog_bichon_napoleon.png', side: 'dog', cat: 'job' },
 
   { id: 'dog_1', name: '시바견', img: 'dog_1.png', side: 'dog', cat: 'base' },
   { id: 'dog_2', name: '웰시코기', img: 'dog_2.png', side: 'dog', cat: 'base' },
@@ -69,6 +77,7 @@ export const CHARACTERS = [
   { id: 'dog_6', name: '아기 허스키', img: 'dog_6.png', side: 'dog', cat: 'base' },
   { id: 'dog_7', name: '진돗개 (백구)', img: 'dog_7.png', side: 'dog', cat: 'base' },
   { id: 'dog_8', name: '포메라니안', img: 'dog_8.png', side: 'dog', cat: 'base' },
+  { id: 'dog_bichon', name: '비숑 (기본)', img: 'dog_bichon_base.png', side: 'dog', cat: 'base' },
   { id: 'dog_sigor', name: '시고르자브종', img: 'dog_sigorjabjong.png', side: 'dog', cat: 'base' },
   { id: 'dog_doberman_base', name: '도베르만 (기본)', img: 'dog_ult_doberman.png', side: 'dog', cat: 'base' },
   { id: 'dog_husky_base', name: '진화 허스키 (기본)', img: 'dog_ult_husky.png', side: 'dog', cat: 'base' },
