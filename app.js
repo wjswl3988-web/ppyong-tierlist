@@ -130,19 +130,19 @@ const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 const DEFAULT_LAYOUT = {
   t0: {
     cat: ['ult_nero_wukong_trans', 'ult_sphynx_sun_pharaoh'],
-    dog: ['ult_sapsal_hwarang_trans'],
+    dog: ['ult_sapsal_hwarang_trans', 'ult_collie_golden_mecha'],
   },
   t1: {
-    cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'ult_persian'],
-    dog: ['ult_baekgu', 'ult_collie_mecha', 'ult_doberman'],
+    cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish'],
+    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian'],
   },
   t2: {
-    cat: ['ult_cheese_double_champ', 'ult_bengal_ninja', 'ult_rusblue_empress', 'ult_calico_drunken'],
-    dog: ['ult_bulldog_double_champ', 'ult_shiba_samurai', 'ult_husky'],
+    cat: ['ult_cheese_double_champ', 'ult_bengal_ninja', 'ult_rusblue_empress', 'ult_calico_gold'],
+    dog: ['ult_bulldog_double_champ', 'ult_shiba_samurai', 'ult_husky', 'ult_retriever'],
   },
   t3: {
-    cat: ['ult_tuxedo_007', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base', 'cat_5'],
-    dog: ['ult_sigor_sheriff', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7'],
+    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base'],
+    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7'],
   },
   t4: {
     cat: ['job_tuxedo', 'job_scottish', 'job_exotic', 'cat_3', 'cat_bengal'],
@@ -154,25 +154,37 @@ const DEFAULT_LAYOUT = {
   },
 };
 
-// 기본 조합식 (기획서 기준). { 완성 캐릭터: [[재료 id, 수량], ...] }
+// 기본 조합식 (텍스트 복사로 받은 최신 보드). { 완성 캐릭터: [[재료 id, 수량], ...] }
 const DEFAULT_RECIPES = {
-  // 희귀: 기본 3마리 합성
+  ult_nero_wukong_trans: [['ult_calico_gold', 1]],
+  ult_mainecoon: [['cat_mainecoon_base', 1], ['cat_4', 5], ['job_exotic', 1]],
+  ult_doberman: [['dog_doberman_base', 1], ['dog_4', 5], ['job_bulldog_nobelt', 1]],
+  ult_cheese_double_champ: [['job_exotic_champ', 2], ['job_exotic', 1]],
+  ult_bengal_ninja: [['ult_tuxedo_007_new', 1], ['cat_bengal', 3]],
+  ult_rusblue_empress: [['ult_tuxedo_007_new', 1], ['job_rusblue', 1]],
+  ult_bulldog_double_champ: [['job_bulldog', 2], ['job_bulldog_nobelt', 1]],
+  ult_shiba_samurai: [['ult_sigor_sheriff_new', 1], ['dog_1', 3]],
+  ult_husky: [['ult_sigor_sheriff_new', 1], ['dog_husky_base', 1]],
+  ult_tuxedo_007_new: [['job_tuxedo', 2], ['cat_tuxedo', 1]],
+  cat_mainecoon_base: [['job_tuxedo', 1], ['cat_bengal', 1], ['cat_8', 1]],
+  job_rusblue: [['cat_3', 2], ['cat_8', 1]],
+  job_exotic_champ: [['job_exotic', 2], ['cat_8', 1]],
+  job_sphynx: [['cat_1', 1], ['job_scottish', 2]],
+  ult_sigor_sheriff_new: [['job_sigor', 2], ['dog_sigor', 1]],
+  dog_doberman_base: [['job_sigor', 1], ['dog_1', 1], ['dog_5', 1]],
+  dog_husky_base: [['dog_6', 2], ['dog_5', 1]],
+  job_bulldog: [['job_bulldog_nobelt', 2], ['dog_5', 1]],
+  job_collie: [['dog_2', 1], ['job_corgi', 2]],
   job_tuxedo: [['cat_tuxedo', 3]],
   job_scottish: [['cat_1', 3]],
   job_exotic: [['cat_8', 3]],
-  cat_3: [['cat_tuxedo', 1], ['cat_8', 2]],
+  cat_3: [['cat_tuxedo', 1], ['cat_8', 1], ['cat_2', 1]],
   cat_bengal: [['cat_tuxedo', 2], ['cat_8', 1]],
   job_sigor: [['dog_sigor', 3]],
   job_corgi: [['dog_2', 3]],
   job_bulldog_nobelt: [['dog_5', 3]],
-  dog_6: [['dog_sigor', 1], ['dog_5', 2]],
+  dog_6: [['dog_5', 1], ['dog_sigor', 1], ['dog_3', 1]],
   dog_1: [['dog_sigor', 2], ['dog_5', 1]],
-  // 신화: 특수 조합
-  ult_mainecoon: [['cat_4', 5], ['cat_mainecoon_base', 1]],
-  ult_doberman: [['dog_4', 5], ['dog_doberman_base', 1]],
-  // 초월: 빌드업 (보조 재료는 미정)
-  ult_sphynx_sun_pharaoh: [['job_sphynx', 1], ['ult_calico_drunken', 1]],
-  ult_collie_golden_mecha: [['job_collie', 1], ['ult_retriever', 1]],
 };
 
 function buildDefaultRecipes() {
