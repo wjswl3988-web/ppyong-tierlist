@@ -110,7 +110,7 @@ const PRESET_SABCD = [
 ];
 
 const EXTRA_COLORS = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#94a3b8'];
-const RECIPES_CLEARED_FLAG = 'ppyong_tierlist_recipes_cleared_v7';
+const RECIPES_RESTORED_FLAG = 'ppyong_tierlist_recipes_restored_v8';
 
 const AUTO_LEGEND_CAT = new Set([
   'ult_rusblue_empress',
@@ -296,9 +296,10 @@ function loadState() {
     }
 
     let recipes = parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {};
-    if (!localStorage.getItem(RECIPES_CLEARED_FLAG)) {
-      recipes = {};
-      localStorage.setItem(RECIPES_CLEARED_FLAG, '1');
+    // 예전 버전이 저장된 조합식을 지워버리던 문제 복구용 (딱 한 번): 조합식이 통째로 비어 있으면 기본 조합식으로 채움
+    if (!localStorage.getItem(RECIPES_RESTORED_FLAG)) {
+      if (Object.keys(recipes).length === 0) recipes = buildDefaultRecipes();
+      localStorage.setItem(RECIPES_RESTORED_FLAG, '1');
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ tiers: parsed.tiers, catPool, dogPool, recipes }));
     }
     return { tiers: parsed.tiers, catPool, dogPool, recipes };
