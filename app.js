@@ -111,8 +111,8 @@ const PRESET_SABCD = [
 
 const EXTRA_COLORS = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#94a3b8'];
 const RECIPES_RESTORED_FLAG = 'ppyong_tierlist_recipes_restored_v8';
-const RECIPES_ADDED_FLAG = 'ppyong_tierlist_recipes_added_v9';
-const RECIPES_ADDED_V9 = ['ult_collie_golden_mecha']; // 새로 추가된 기본 조합식 (이미 저장된 보드에도 비어 있으면 한 번 채움)
+const RECIPES_ADDED_FLAG = 'ppyong_tierlist_recipes_added_v10';
+const RECIPES_ADDED_V9 = ['ult_collie_golden_mecha', 'ult_sapsal_hwarang_trans']; // 새로 추가된 기본 조합식 (이미 저장된 보드에도 비어 있으면 한 번 채움)
 
 const AUTO_LEGEND_CAT = new Set([
   'ult_rusblue_empress',
@@ -159,6 +159,7 @@ const DEFAULT_LAYOUT = {
 // 기본 조합식 (텍스트 복사로 받은 최신 보드). { 완성 캐릭터: [[재료 id, 수량], ...] }
 const DEFAULT_RECIPES = {
   ult_nero_wukong_trans: [['ult_calico_gold', 1]],
+  ult_sapsal_hwarang_trans: [['ult_retriever', 1]],
   ult_collie_golden_mecha: [['job_collie', 1], ['ult_retriever', 1]],
   ult_mainecoon: [['cat_mainecoon_base', 1], ['cat_4', 5], ['job_exotic', 1]],
   ult_doberman: [['dog_doberman_base', 1], ['dog_4', 5], ['job_bulldog_nobelt', 1]],
