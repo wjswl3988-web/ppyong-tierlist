@@ -35,6 +35,10 @@ export const CHARACTERS = [
   { id: 'hero_scottish_angler', name: '스코티시 (베테랑 낚시꾼)', img: 'cat_hero_scottish_angler.png', side: 'cat', cat: 'job' },
   { id: 'hero_siamese_captain', name: '샴 고양이 (해적 선장)', img: 'cat_hero_siamese_captain.png', side: 'cat', cat: 'job' },
   { id: 'hero_persian_allnighter', name: '페르시안 (밤샘 대학생)', img: 'cat_hero_persian_allnighter.png', side: 'cat', cat: 'job' },
+  { id: 'myth_zeus_maine', name: '메인쿤 (번개의 제우스)', img: 'cat_myth_zeus_maine.png', side: 'cat', cat: 'mythic' },
+  { id: 'myth_hades_sphynx', name: '스핑크스 (명계의 하데스)', img: 'cat_myth_hades_sphynx.png', side: 'cat', cat: 'mythic' },
+  { id: 'myth_nezha_bengal', name: '벵갈 (불의 나타)', img: 'cat_myth_nezha_bengal.png', side: 'cat', cat: 'mythic' },
+  { id: 'myth_dokkaebi_persian', name: '스코티시 폴드 (붉은 도깨비)', img: 'cat_myth_red_dokkaebi.png', side: 'cat', cat: 'mythic' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
@@ -145,6 +149,7 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_shiba_samurai',
   'ult_sapsal_hwarang',
 ]);
+const AUTO_MYTH_CAT = new Set(['myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian']);
 const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain', 'hero_persian_allnighter']);
 const AUTO_EPIC_DOG = new Set(['hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain', 'hero_pomeranian_allnighter']);
 const AUTO_RARE_CAT = new Set(['job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia']);
@@ -159,7 +164,7 @@ const DEFAULT_LAYOUT = {
     dog: ['ult_sapsal_hwarang_trans', 'ult_collie_golden_mecha'],
   },
   t1: {
-    cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish'],
+    cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish', 'myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian'],
     dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian'],
   },
   t2: {
@@ -283,9 +288,12 @@ function loadState() {
     const legendTier = parsed.tiers.find((t) => t.id === 't2' || t.name === '전설');
     const rareTier = parsed.tiers.find((t) => t.id === 't4' || t.name === '희귀');
     const epicTier = parsed.tiers.find((t) => t.id === 't3' || t.name === '영웅');
+    const mythTier = parsed.tiers.find((t) => t.id === 't1' || t.name === '신화');
     for (const c of CHARACTERS) {
       if (!seen.has(c.id)) {
-        if (AUTO_EPIC_CAT.has(c.id) && epicTier) {
+        if (AUTO_MYTH_CAT.has(c.id) && mythTier) {
+          mythTier.catItems.push(c.id);
+        } else if (AUTO_EPIC_CAT.has(c.id) && epicTier) {
           epicTier.catItems.push(c.id);
         } else if (AUTO_EPIC_DOG.has(c.id) && epicTier) {
           epicTier.dogItems.push(c.id);
