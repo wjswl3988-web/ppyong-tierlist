@@ -40,6 +40,7 @@ export const CHARACTERS = [
   { id: 'myth_nezha_bengal', name: '벵갈 (불의 나타)', img: 'cat_myth_nezha_bengal.png', side: 'cat', cat: 'mythic' },
   { id: 'myth_dokkaebi_persian', name: '스코티시 폴드 (붉은 도깨비)', img: 'cat_myth_red_dokkaebi.png', side: 'cat', cat: 'mythic' },
   { id: 'myth_anubis_doberman', name: '도베르만 (사막의 아누비스)', img: 'dog_myth_anubis_doberman.png', side: 'dog', cat: 'mythic' },
+  { id: 'myth_thor_husky', name: '허스키 (천둥의 토르)', img: 'dog_myth_thor_husky.png', side: 'dog', cat: 'mythic' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
@@ -151,7 +152,7 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_sapsal_hwarang',
 ]);
 const AUTO_MYTH_CAT = new Set(['myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian']);
-const AUTO_MYTH_DOG = new Set(['myth_anubis_doberman']);
+const AUTO_MYTH_DOG = new Set(['myth_anubis_doberman', 'myth_thor_husky']);
 const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain', 'hero_persian_allnighter']);
 const AUTO_EPIC_DOG = new Set(['hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain', 'hero_pomeranian_allnighter']);
 const AUTO_RARE_CAT = new Set(['job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia']);
@@ -167,7 +168,7 @@ const DEFAULT_LAYOUT = {
   },
   t1: {
     cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish', 'myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian'],
-    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian', 'myth_anubis_doberman'],
+    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian', 'myth_anubis_doberman', 'myth_thor_husky'],
   },
   t2: {
     cat: ['ult_cheese_double_champ', 'ult_bengal_ninja', 'ult_rusblue_empress', 'ult_calico_gold'],
