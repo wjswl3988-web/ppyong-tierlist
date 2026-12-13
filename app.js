@@ -28,7 +28,8 @@ export const CHARACTERS = [
 
   { id: 'job_abyssinian', name: '아비시니안 (천재 소년탐정)', img: 'cat_job_abyssinian_detective.png', side: 'cat', cat: 'job' },
   { id: 'job_siamese_cleaner', name: '샴 고양이 (해적 청소부)', img: 'cat_job_siamese_cleaner.png', side: 'cat', cat: 'job' },
-  { id: 'job_american_curl', name: '아메리칸 컬 (챔피언 레슬러)', img: 'cat_job_american_curl_champ.png', side: 'cat', cat: 'job' },
+  { id: 'job_american_curl', name: '아메리칸 컬 (레슬러)', img: 'cat_job_american_curl_champ.png', side: 'cat', cat: 'job' },
+  { id: 'hero_american_curl_champ', name: '아메리칸 컬 (챔피언 레슬러)', img: 'cat_hero_american_curl_champ.png', side: 'cat', cat: 'job' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
@@ -70,7 +71,8 @@ export const CHARACTERS = [
   { id: 'job_bloodhound', name: '블러드하운드 (명탐정 셜록)', img: 'dog_job_bloodhound_sherlock.png', side: 'dog', cat: 'job' },
   { id: 'job_dalmatian', name: '달마시안 (불도저 소방관)', img: 'dog_job_dalmatian_firefighter.png', side: 'dog', cat: 'job' },
   { id: 'job_poodle_pirate', name: '푸들 (꼬마 해적)', img: 'dog_job_poodle_pirate.png', side: 'dog', cat: 'job' },
-  { id: 'job_bichon_wrestler', name: '비숑 (근육 레슬러)', img: 'dog_job_bichon_wrestler.png', side: 'dog', cat: 'job' },
+  { id: 'job_bichon_wrestler', name: '비숑 (레슬러)', img: 'dog_job_bichon_wrestler.png', side: 'dog', cat: 'job' },
+  { id: 'hero_bichon_champ', name: '비숑 (챔피언 레슬러)', img: 'dog_hero_bichon_champ.png', side: 'dog', cat: 'job' },
   { id: 'job_bichon_napoleon', name: '비숑 (나폴레옹 제독)', img: 'dog_bichon_napoleon.png', side: 'dog', cat: 'job' },
 
   { id: 'dog_1', name: '시바견', img: 'dog_1.png', side: 'dog', cat: 'base' },
@@ -133,6 +135,8 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_shiba_samurai',
   'ult_sapsal_hwarang',
 ]);
+const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ']);
+const AUTO_EPIC_DOG = new Set(['hero_bichon_champ']);
 const AUTO_RARE_CAT = new Set(['job_siamese_cleaner', 'job_american_curl']);
 const AUTO_RARE_DOG = new Set(['job_poodle_pirate', 'job_bichon_wrestler']);
 const AUTO_TRANS_CAT = new Set(['ult_nero_wukong_trans']);
@@ -153,8 +157,8 @@ const DEFAULT_LAYOUT = {
     dog: ['ult_bulldog_double_champ', 'ult_shiba_samurai', 'ult_husky', 'ult_retriever'],
   },
   t3: {
-    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base'],
-    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7'],
+    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base', 'hero_american_curl_champ'],
+    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7', 'hero_bichon_champ'],
   },
   t4: {
     cat: ['job_tuxedo', 'job_scottish', 'job_exotic', 'cat_3', 'cat_bengal', 'job_siamese_cleaner', 'job_american_curl'],
@@ -268,9 +272,14 @@ function loadState() {
       parsed.tiers.find((t) => t.id === 't1' || t.name === '신화');
     const legendTier = parsed.tiers.find((t) => t.id === 't2' || t.name === '전설');
     const rareTier = parsed.tiers.find((t) => t.id === 't4' || t.name === '희귀');
+    const epicTier = parsed.tiers.find((t) => t.id === 't3' || t.name === '영웅');
     for (const c of CHARACTERS) {
       if (!seen.has(c.id)) {
-        if (AUTO_RARE_CAT.has(c.id) && rareTier) {
+        if (AUTO_EPIC_CAT.has(c.id) && epicTier) {
+          epicTier.catItems.push(c.id);
+        } else if (AUTO_EPIC_DOG.has(c.id) && epicTier) {
+          epicTier.dogItems.push(c.id);
+        } else if (AUTO_RARE_CAT.has(c.id) && rareTier) {
           rareTier.catItems.push(c.id);
         } else if (AUTO_RARE_DOG.has(c.id) && rareTier) {
           rareTier.dogItems.push(c.id);
