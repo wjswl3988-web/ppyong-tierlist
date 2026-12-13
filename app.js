@@ -28,7 +28,7 @@ export const CHARACTERS = [
 
   { id: 'job_abyssinian', name: '아비시니안 (천재 소년탐정)', img: 'cat_job_abyssinian_detective.png', side: 'cat', cat: 'job' },
   { id: 'job_siamese_cleaner', name: '샴 고양이 (해적 청소부)', img: 'cat_job_siamese_cleaner.png', side: 'cat', cat: 'job' },
-  { id: 'job_american_curl', name: '아메리칸 컬 (레슬러)', img: 'cat_job_american_curl_champ.png', side: 'cat', cat: 'job' },
+  { id: 'job_american_curl', name: '아메리칸 컬 (레슬러)', img: 'cat_job_american_curl_wrestler.png', side: 'cat', cat: 'job' },
   { id: 'hero_american_curl_champ', name: '아메리칸 컬 (챔피언 레슬러)', img: 'cat_hero_american_curl_champ.png', side: 'cat', cat: 'job' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
