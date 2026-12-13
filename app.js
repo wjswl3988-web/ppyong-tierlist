@@ -30,7 +30,7 @@ export const CHARACTERS = [
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
-  { id: 'cat_2', name: '샴 고양이 (제외됨)', img: 'cat_2.png', side: 'cat', cat: 'base' },
+  { id: 'cat_2', name: '샴 고양이', img: 'cat_2.png', side: 'cat', cat: 'base' },
   { id: 'cat_3', name: '러시안블루', img: 'cat_3.png', side: 'cat', cat: 'base' },
   { id: 'cat_4', name: '먼치킨', img: 'cat_4.png', side: 'cat', cat: 'base' },
   { id: 'cat_5', name: '페르시안', img: 'cat_5.png', side: 'cat', cat: 'base' },
@@ -71,7 +71,7 @@ export const CHARACTERS = [
 
   { id: 'dog_1', name: '시바견', img: 'dog_1.png', side: 'dog', cat: 'base' },
   { id: 'dog_2', name: '웰시코기', img: 'dog_2.png', side: 'dog', cat: 'base' },
-  { id: 'dog_3', name: '푸들 (제외됨)', img: 'dog_3.png', side: 'dog', cat: 'base' },
+  { id: 'dog_3', name: '푸들', img: 'dog_3.png', side: 'dog', cat: 'base' },
   { id: 'dog_4', name: '닥스훈트', img: 'dog_4.png', side: 'dog', cat: 'base' },
   { id: 'dog_5', name: '프렌치불독', img: 'dog_5.png', side: 'dog', cat: 'base' },
   { id: 'dog_6', name: '아기 허스키', img: 'dog_6.png', side: 'dog', cat: 'base' },
@@ -113,6 +113,7 @@ const EXTRA_COLORS = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#94a3b8'];
 const RECIPES_RESTORED_FLAG = 'ppyong_tierlist_recipes_restored_v8';
 const RECIPES_ADDED_FLAG = 'ppyong_tierlist_recipes_added_v10';
 const RECIPES_FORCE_FLAG = 'ppyong_tierlist_recipes_force_v11';
+const RECIPES_CLEAR_FLAG = 'ppyong_tierlist_recipes_clear_v13'; // 조합식만 한 번 비움 (배치는 그대로)
 const BOARD_RESET_FLAG = 'ppyong_tierlist_board_reset_v12'; // 최신 확정본(일반 4종·새 조합식)으로 보드를 한 번 새로 만듦
 const RECIPES_FORCE_V11 = ['ult_nero_wukong_trans', 'ult_sapsal_hwarang_trans']; // 기본값으로 한 번 덮어쓰기
 const RECIPES_ADDED_V9 = ['ult_collie_golden_mecha', 'ult_sapsal_hwarang_trans']; // 새로 추가된 기본 조합식 (이미 저장된 보드에도 비어 있으면 한 번 채움)
@@ -154,60 +155,14 @@ const DEFAULT_LAYOUT = {
     dog: ['job_sigor', 'job_corgi', 'job_bulldog_nobelt', 'dog_6', 'dog_1'],
   },
   t5: {
-    cat: ['cat_tuxedo', 'cat_4', 'cat_8', 'cat_1'],
-    dog: ['dog_sigor', 'dog_4', 'dog_5', 'dog_2'],
+    cat: ['cat_tuxedo', 'cat_4', 'cat_8', 'cat_1', 'cat_5', 'cat_2', 'cat_7'],
+    dog: ['dog_sigor', 'dog_4', 'dog_5', 'dog_2', 'dog_bichon', 'dog_3', 'dog_8'],
   },
 };
 
 // 기본 조합식 (텍스트 복사로 받은 최신 보드). { 완성 캐릭터: [[재료 id, 수량], ...] }
-const DEFAULT_RECIPES = {
-  // ===== 초월 (상대 진영 황금이 사용) =====
-  ult_nero_wukong_trans: [['ult_retriever', 1], ['ult_calico_gold', 1], ['ult_savannah', 1], ['ult_cheese_double_champ', 1]],
-  ult_sphynx_sun_pharaoh: [['ult_sphynx', 1], ['job_abyssinian', 1], ['ult_calico_gold', 1], ['job_sphynx', 1]],
-  ult_sapsal_hwarang_trans: [['ult_calico_gold', 1], ['ult_retriever', 1], ['ult_baekgu', 1], ['ult_bulldog_double_champ', 1]],
-  ult_collie_golden_mecha: [['job_collie', 1], ['ult_retriever', 1], ['ult_collie_mecha', 1], ['job_bloodhound', 1]],
-  // ===== 신화 =====
-  ult_savannah: [['ult_bengal_ninja', 1], ['cat_savannah_base', 1], ['cat_tuxedo', 1], ['cat_8', 1], ['cat_4', 1]],
-  ult_mainecoon: [['cat_mainecoon_base', 2], ['job_exotic', 1], ['cat_4', 5]],
-  ult_sphynx: [['ult_rusblue_empress', 1], ['job_tuxedo', 1], ['job_sphynx', 1]],
-  job_abyssinian: [['ult_cheese_double_champ', 1], ['job_sphynx', 1], ['job_scottish', 1]],
-  job_cornish: [['ult_bengal_ninja', 1], ['ult_tuxedo_007_new', 1], ['cat_3', 1]],
-  ult_persian: [['ult_rusblue_empress', 1], ['cat_mainecoon_base', 1], ['job_scottish', 1]],
-  ult_baekgu: [['ult_shiba_samurai', 1], ['dog_7', 1], ['dog_sigor', 1], ['dog_5', 1], ['dog_4', 1]],
-  ult_doberman: [['dog_doberman_base', 2], ['job_bulldog_nobelt', 1], ['dog_4', 5]],
-  ult_collie_mecha: [['job_collie', 1], ['job_sigor', 1], ['ult_husky', 1]],
-  job_bloodhound: [['ult_bulldog_double_champ', 1], ['job_collie', 1], ['job_corgi', 1]],
-  job_dalmatian: [['ult_husky', 1], ['dog_doberman_base', 1], ['dog_6', 1]],
-  // ===== 전설 =====
-  ult_cheese_double_champ: [['job_exotic_champ', 2], ['job_exotic', 1]],
-  ult_bengal_ninja: [['ult_tuxedo_007_new', 1], ['cat_bengal', 3]],
-  ult_rusblue_empress: [['ult_tuxedo_007_new', 1], ['job_rusblue', 1]],
-  ult_bulldog_double_champ: [['job_bulldog', 2], ['job_bulldog_nobelt', 1]],
-  ult_shiba_samurai: [['ult_sigor_sheriff_new', 1], ['dog_1', 3]],
-  ult_husky: [['ult_sigor_sheriff_new', 1], ['dog_husky_base', 1]],
-  // ===== 영웅 =====
-  ult_tuxedo_007_new: [['job_tuxedo', 2], ['cat_tuxedo', 1]],
-  cat_mainecoon_base: [['job_tuxedo', 1], ['cat_bengal', 1], ['cat_8', 1]],
-  job_rusblue: [['cat_3', 2], ['cat_8', 1]],
-  job_exotic_champ: [['job_exotic', 2], ['cat_8', 1]],
-  job_sphynx: [['cat_1', 1], ['job_scottish', 2]],
-  ult_sigor_sheriff_new: [['job_sigor', 2], ['dog_sigor', 1]],
-  dog_doberman_base: [['job_sigor', 1], ['dog_1', 1], ['dog_5', 1]],
-  dog_husky_base: [['dog_6', 2], ['dog_5', 1]],
-  job_bulldog: [['job_bulldog_nobelt', 2], ['dog_5', 1]],
-  job_collie: [['dog_2', 1], ['job_corgi', 2]],
-  // ===== 희귀 =====
-  job_tuxedo: [['cat_tuxedo', 3]],
-  job_scottish: [['cat_1', 3]],
-  job_exotic: [['cat_8', 3]],
-  cat_3: [['cat_tuxedo', 1], ['cat_8', 1], ['cat_4', 1]],
-  cat_bengal: [['cat_tuxedo', 2], ['cat_8', 1]],
-  job_sigor: [['dog_sigor', 3]],
-  job_corgi: [['dog_2', 3]],
-  job_bulldog_nobelt: [['dog_5', 3]],
-  dog_6: [['dog_5', 1], ['dog_sigor', 1], ['dog_4', 1]],
-  dog_1: [['dog_sigor', 2], ['dog_5', 1]],
-};
+// 조합식은 처음부터 다시 짜기 위해 비워둠 (이전 41개 조합식은 git 기록 be30225 에 있음)
+const DEFAULT_RECIPES = {};
 
 function buildDefaultRecipes() {
   const out = {};
@@ -266,7 +221,7 @@ function loadState() {
   try {
     if (!localStorage.getItem(BOARD_RESET_FLAG)) {
       // 한 번만: 최신 기본 보드/조합식으로 새로 만들고, 예전 마이그레이션 플래그도 모두 완료 처리
-      for (const f of [BOARD_RESET_FLAG, RECIPES_RESTORED_FLAG, RECIPES_ADDED_FLAG, RECIPES_FORCE_FLAG]) localStorage.setItem(f, '1');
+      for (const f of [BOARD_RESET_FLAG, RECIPES_CLEAR_FLAG, RECIPES_RESTORED_FLAG, RECIPES_ADDED_FLAG, RECIPES_FORCE_FLAG]) localStorage.setItem(f, '1');
       const fresh = createDefaultState();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
       return fresh;
@@ -325,6 +280,12 @@ function loadState() {
     }
 
     let recipes = parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {};
+    // 한 번만: 조합식 전부 비우기 (카드 배치는 그대로 유지)
+    if (!localStorage.getItem(RECIPES_CLEAR_FLAG)) {
+      recipes = {};
+      for (const f of [RECIPES_CLEAR_FLAG, RECIPES_RESTORED_FLAG, RECIPES_ADDED_FLAG, RECIPES_FORCE_FLAG]) localStorage.setItem(f, '1');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tiers: parsed.tiers, catPool, dogPool, recipes }));
+    }
     // 예전 버전이 저장된 조합식을 지워버리던 문제 복구용 (딱 한 번): 조합식이 통째로 비어 있으면 기본 조합식으로 채움
     if (!localStorage.getItem(RECIPES_RESTORED_FLAG)) {
       if (Object.keys(recipes).length === 0) recipes = buildDefaultRecipes();
