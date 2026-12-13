@@ -45,6 +45,7 @@ export const CHARACTERS = [
   { id: 'myth_vampire_tuxedo', name: '턱시도 (흡혈귀 백작)', img: 'cat_myth_vampire_tuxedo.png', side: 'cat', cat: 'mythic' },
   { id: 'myth_gumiho_angora', name: '터키시 앙고라 (구미호)', img: 'cat_myth_gumiho_white.png', side: 'cat', cat: 'mythic' },
   { id: 'myth_yeomra_mastiff', name: '티베탄 마스티프 (염라대왕)', img: 'dog_myth_yeomra_mastiff.png', side: 'dog', cat: 'mythic' },
+  { id: 'myth_werewolf_shepherd', name: '저먼 셰퍼드 (달밤의 늑대인간)', img: 'dog_myth_werewolf_shepherd.png', side: 'dog', cat: 'mythic' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
@@ -156,7 +157,7 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_sapsal_hwarang',
 ]);
 const AUTO_MYTH_CAT = new Set(['myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian', 'myth_vampire_tuxedo', 'myth_gumiho_angora']);
-const AUTO_MYTH_DOG = new Set(['myth_anubis_doberman', 'myth_thor_husky', 'myth_dokkaebi_corgi', 'myth_yeomra_mastiff']);
+const AUTO_MYTH_DOG = new Set(['myth_anubis_doberman', 'myth_thor_husky', 'myth_dokkaebi_corgi', 'myth_yeomra_mastiff', 'myth_werewolf_shepherd']);
 const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain', 'hero_persian_allnighter']);
 const AUTO_EPIC_DOG = new Set(['hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain', 'hero_pomeranian_allnighter']);
 const AUTO_RARE_CAT = new Set(['job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia']);
@@ -172,7 +173,7 @@ const DEFAULT_LAYOUT = {
   },
   t1: {
     cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish', 'myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian', 'myth_vampire_tuxedo', 'myth_gumiho_angora'],
-    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian', 'myth_anubis_doberman', 'myth_thor_husky', 'myth_dokkaebi_corgi', 'myth_yeomra_mastiff'],
+    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian', 'myth_anubis_doberman', 'myth_thor_husky', 'myth_dokkaebi_corgi', 'myth_yeomra_mastiff', 'myth_werewolf_shepherd'],
   },
   t2: {
     cat: ['ult_cheese_double_champ', 'ult_bengal_ninja', 'ult_rusblue_empress', 'ult_calico_gold'],
