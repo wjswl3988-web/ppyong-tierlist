@@ -33,6 +33,7 @@ export const CHARACTERS = [
   { id: 'job_persian_scholar', name: '페르시안 (안경 모범생)', img: 'cat_job_persian_scholar.png', side: 'cat', cat: 'job' },
   { id: 'job_cheese_mafia', name: '치즈냥이 (마피아 갱스터)', img: 'cat_job_cheese_mafia.png', side: 'cat', cat: 'job' },
   { id: 'hero_scottish_angler', name: '스코티시 (베테랑 낚시꾼)', img: 'cat_hero_scottish_angler.png', side: 'cat', cat: 'job' },
+  { id: 'hero_siamese_captain', name: '샴 고양이 (해적 선장)', img: 'cat_hero_siamese_captain.png', side: 'cat', cat: 'job' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
@@ -79,6 +80,7 @@ export const CHARACTERS = [
   { id: 'job_pomeranian_student', name: '포메라니안 (책가방 학생)', img: 'dog_job_pomeranian_student.png', side: 'dog', cat: 'job' },
   { id: 'job_dachshund_jiangshi', name: '닥스훈트 (강시)', img: 'dog_job_dachshund_jiangshi.png', side: 'dog', cat: 'job' },
   { id: 'hero_corgi_baker_master', name: '웰시코기 (황금 제빵 장인)', img: 'dog_hero_corgi_baker_master.png', side: 'dog', cat: 'job' },
+  { id: 'hero_poodle_captain', name: '푸들 (애꾸눈 선장)', img: 'dog_hero_poodle_pirate_captain.png', side: 'dog', cat: 'job' },
   { id: 'job_bichon_napoleon', name: '비숑 (나폴레옹 제독)', img: 'dog_bichon_napoleon.png', side: 'dog', cat: 'job' },
 
   { id: 'dog_1', name: '시바견', img: 'dog_1.png', side: 'dog', cat: 'base' },
@@ -141,8 +143,8 @@ const AUTO_LEGEND_DOG = new Set([
   'ult_shiba_samurai',
   'ult_sapsal_hwarang',
 ]);
-const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ', 'hero_scottish_angler']);
-const AUTO_EPIC_DOG = new Set(['hero_bichon_champ', 'hero_corgi_baker_master']);
+const AUTO_EPIC_CAT = new Set(['hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain']);
+const AUTO_EPIC_DOG = new Set(['hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain']);
 const AUTO_RARE_CAT = new Set(['job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia']);
 const AUTO_RARE_DOG = new Set(['job_poodle_pirate', 'job_bichon_wrestler', 'job_pomeranian_student', 'job_dachshund_jiangshi']);
 const AUTO_TRANS_CAT = new Set(['ult_nero_wukong_trans']);
@@ -163,8 +165,8 @@ const DEFAULT_LAYOUT = {
     dog: ['ult_bulldog_double_champ', 'ult_shiba_samurai', 'ult_husky', 'ult_retriever'],
   },
   t3: {
-    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base', 'hero_american_curl_champ', 'hero_scottish_angler'],
-    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7', 'hero_bichon_champ', 'hero_corgi_baker_master'],
+    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base', 'hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain'],
+    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7', 'hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain'],
   },
   t4: {
     cat: ['job_tuxedo', 'job_scottish', 'job_exotic', 'cat_3', 'cat_bengal', 'job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia'],
