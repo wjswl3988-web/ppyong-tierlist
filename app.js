@@ -143,7 +143,7 @@ const RECIPES_RESTORED_FLAG = 'ppyong_tierlist_recipes_restored_v8';
 const RECIPES_ADDED_FLAG = 'ppyong_tierlist_recipes_added_v10';
 const RECIPES_FORCE_FLAG = 'ppyong_tierlist_recipes_force_v11';
 const RECIPES_CLEAR_FLAG = 'ppyong_tierlist_recipes_clear_v13'; // 조합식만 한 번 비움 (배치는 그대로)
-const BOARD_RESET_FLAG = 'ppyong_tierlist_board_reset_v12'; // 최신 확정본(일반 4종·새 조합식)으로 보드를 한 번 새로 만듦
+const BOARD_RESET_FLAG = 'ppyong_tierlist_board_reset_v14'; // 최신 확정본(일반 4종·새 조합식)으로 보드를 한 번 새로 만듦
 const RECIPES_FORCE_V11 = ['ult_nero_wukong_trans', 'ult_sapsal_hwarang_trans']; // 기본값으로 한 번 덮어쓰기
 const RECIPES_ADDED_V9 = ['ult_collie_golden_mecha', 'ult_sapsal_hwarang_trans']; // 새로 추가된 기본 조합식 (이미 저장된 보드에도 비어 있으면 한 번 채움)
 
@@ -170,34 +170,109 @@ const AUTO_TRANS_DOG = new Set(['ult_sapsal_hwarang_trans']);
 // 기본 배치 (텍스트 복사로 받은 최신 보드). 순서 = 화면 표시 순서
 const DEFAULT_LAYOUT = {
   t0: {
-    cat: ['ult_nero_wukong_trans', 'ult_sphynx_sun_pharaoh'],
-    dog: ['ult_sapsal_hwarang_trans', 'ult_collie_golden_mecha'],
+    cat: ['hero_nyang'],
+    dog: ['hero_gae'],
   },
   t1: {
-    cat: ['ult_savannah', 'ult_mainecoon', 'ult_sphynx', 'job_abyssinian', 'ult_persian', 'job_cornish', 'myth_zeus_maine', 'myth_hades_sphynx', 'myth_nezha_bengal', 'myth_dokkaebi_persian', 'myth_vampire_tuxedo', 'myth_gumiho_angora', 'myth_white_thorn_crown'],
-    dog: ['ult_baekgu', 'ult_doberman', 'ult_collie_mecha', 'job_bloodhound', 'job_dalmatian', 'myth_anubis_doberman', 'myth_thor_husky', 'myth_dokkaebi_corgi', 'myth_yeomra_mastiff', 'myth_werewolf_shepherd', 'myth_hades_rottweiler'],
+    cat: ['myth_white_thorn_crown',  'ult_nero_wukong_trans',  'ult_sphynx_sun_pharaoh',  'myth_zeus_maine',  'myth_nezha_bengal',  'myth_dokkaebi_persian',  'myth_vampire_tuxedo'],
+    dog: ['myth_hades_rottweiler',  'ult_sapsal_hwarang_trans',  'ult_collie_golden_mecha',  'myth_thor_husky',  'myth_anubis_doberman',  'myth_dokkaebi_corgi',  'myth_yeomra_mastiff'],
   },
   t2: {
-    cat: ['ult_cheese_double_champ', 'ult_bengal_ninja', 'ult_rusblue_empress', 'ult_calico_gold'],
-    dog: ['ult_bulldog_double_champ', 'ult_shiba_samurai', 'ult_husky', 'ult_retriever'],
+    cat: ['ult_cheese_double_champ',  'ult_bengal_ninja',  'ult_rusblue_empress',  'ult_mainecoon',  'ult_savannah',  'ult_sphynx',  'job_cornish',  'job_abyssinian',  'myth_gumiho_angora',  'ult_calico_gold'],
+    dog: ['ult_bulldog_double_champ',  'ult_shiba_samurai',  'ult_husky',  'ult_doberman',  'ult_baekgu',  'ult_collie_mecha',  'job_dalmatian',  'job_bloodhound',  'myth_werewolf_shepherd',  'ult_retriever'],
   },
   t3: {
-    cat: ['ult_tuxedo_007_new', 'cat_mainecoon_base', 'job_rusblue', 'job_exotic_champ', 'job_sphynx', 'cat_savannah_base', 'hero_american_curl_champ', 'hero_scottish_angler', 'hero_siamese_captain', 'hero_persian_allnighter'],
-    dog: ['ult_sigor_sheriff_new', 'dog_doberman_base', 'dog_husky_base', 'job_bulldog', 'job_collie', 'dog_7', 'hero_bichon_champ', 'hero_corgi_baker_master', 'hero_poodle_captain', 'hero_pomeranian_allnighter'],
+    cat: ['ult_tuxedo_007_new',  'hero_scottish_angler',  'job_exotic_champ',  'hero_american_curl_champ',  'hero_siamese_captain',  'hero_persian_allnighter',  'job_rusblue',  'cat_mainecoon_base',  'cat_savannah_base',  'job_sphynx'],
+    dog: ['ult_sigor_sheriff_new',  'hero_corgi_baker_master',  'job_bulldog',  'hero_bichon_champ',  'hero_poodle_captain',  'hero_pomeranian_allnighter',  'job_collie',  'dog_husky_base',  'dog_doberman_base',  'dog_7'],
   },
   t4: {
-    cat: ['job_tuxedo', 'job_scottish', 'job_exotic', 'cat_3', 'cat_bengal', 'job_siamese_cleaner', 'job_american_curl', 'job_persian_scholar', 'job_cheese_mafia'],
-    dog: ['job_sigor', 'job_corgi', 'job_bulldog_nobelt', 'dog_6', 'dog_1', 'job_poodle_pirate', 'job_bichon_wrestler', 'job_pomeranian_student', 'job_dachshund_jiangshi'],
+    cat: ['job_tuxedo',  'job_scottish',  'job_exotic',  'cat_3',  'cat_bengal',  'job_siamese_cleaner',  'job_american_curl',  'job_persian_scholar',  'job_cheese_mafia'],
+    dog: ['job_sigor',  'job_corgi',  'job_bulldog_nobelt',  'dog_6',  'dog_1',  'job_bichon_wrestler',  'job_pomeranian_student',  'job_dachshund_jiangshi',  'job_poodle_pirate'],
   },
   t5: {
-    cat: ['cat_tuxedo', 'cat_4', 'cat_8', 'cat_1', 'cat_5', 'cat_2', 'cat_7'],
-    dog: ['dog_sigor', 'dog_4', 'dog_5', 'dog_2', 'dog_bichon', 'dog_3', 'dog_8'],
+    cat: ['cat_tuxedo',  'cat_4',  'cat_8',  'cat_5',  'cat_1',  'cat_7',  'cat_2'],
+    dog: ['dog_sigor',  'dog_4',  'dog_5',  'dog_2',  'dog_8',  'dog_bichon',  'dog_3'],
   },
 };
 
 // 기본 조합식 (텍스트 복사로 받은 최신 보드). { 완성 캐릭터: [[재료 id, 수량], ...] }
-// 조합식은 처음부터 다시 짜기 위해 비워둠 (이전 41개 조합식은 git 기록 be30225 에 있음)
-const DEFAULT_RECIPES = {};
+// 2분할 티어 & 전체 조합식 최신 확정본 (초월 1:1 · 신화 7:7 · 전설 10:10 · 영웅 10:10 · 희귀 9:9 · 일반 7:7)
+const DEFAULT_RECIPES = {
+  hero_nyang: [['myth_white_thorn_crown', 1], ['ult_nero_wukong_trans', 1], ['ult_calico_gold', 1]],
+  hero_gae: [['myth_hades_rottweiler', 1], ['ult_sapsal_hwarang_trans', 1], ['ult_retriever', 1]],
+  myth_white_thorn_crown: [['myth_gumiho_angora', 1], ['ult_sphynx', 1], ['job_sphynx', 1]],
+  ult_nero_wukong_trans: [['ult_cheese_double_champ', 1], ['ult_bengal_ninja', 1], ['cat_tuxedo', 1]],
+  ult_sphynx_sun_pharaoh: [['ult_sphynx', 1], ['ult_calico_gold', 1], ['job_persian_scholar', 1]],
+  myth_zeus_maine: [['ult_mainecoon', 1], ['job_cornish', 1], ['cat_mainecoon_base', 1]],
+  myth_nezha_bengal: [['ult_bengal_ninja', 1], ['ult_savannah', 1], ['cat_bengal', 1]],
+  myth_dokkaebi_persian: [['ult_savannah', 1], ['ult_cheese_double_champ', 1], ['job_scottish', 1]],
+  myth_vampire_tuxedo: [['job_abyssinian', 1], ['ult_rusblue_empress', 1], ['ult_tuxedo_007_new', 1]],
+  myth_hades_rottweiler: [['myth_werewolf_shepherd', 1], ['ult_doberman', 1], ['dog_doberman_base', 1]],
+  ult_sapsal_hwarang_trans: [['ult_baekgu', 1], ['ult_shiba_samurai', 1], ['dog_7', 1]],
+  ult_collie_golden_mecha: [['ult_collie_mecha', 1], ['ult_retriever', 1], ['job_collie', 1]],
+  myth_thor_husky: [['ult_husky', 1], ['ult_bulldog_double_champ', 1], ['dog_husky_base', 1]],
+  myth_anubis_doberman: [['ult_doberman', 1], ['job_bloodhound', 1], ['job_dachshund_jiangshi', 1]],
+  myth_dokkaebi_corgi: [['ult_retriever', 1], ['job_dalmatian', 1], ['hero_corgi_baker_master', 1]],
+  myth_yeomra_mastiff: [['ult_baekgu', 1], ['myth_werewolf_shepherd', 1], ['job_dachshund_jiangshi', 1]],
+  ult_cheese_double_champ: [['job_exotic_champ', 1], ['hero_american_curl_champ', 1]],
+  ult_bengal_ninja: [['ult_tuxedo_007_new', 1], ['cat_bengal', 1], ['cat_tuxedo', 1]],
+  ult_rusblue_empress: [['job_rusblue', 2], ['cat_3', 1]],
+  ult_mainecoon: [['cat_mainecoon_base', 1], ['hero_scottish_angler', 1]],
+  ult_savannah: [['cat_savannah_base', 1], ['hero_siamese_captain', 1]],
+  ult_sphynx: [['job_sphynx', 2], ['job_cheese_mafia', 1]],
+  job_cornish: [['hero_persian_allnighter', 1], ['job_tuxedo', 1], ['cat_4', 1]],
+  job_abyssinian: [['ult_tuxedo_007_new', 1], ['hero_persian_allnighter', 1]],
+  myth_gumiho_angora: [['job_sphynx', 1], ['job_rusblue', 1]],
+  ult_calico_gold: [['hero_scottish_angler', 1], ['job_scottish', 1], ['job_cheese_mafia', 1]],
+  ult_bulldog_double_champ: [['job_bulldog', 1], ['hero_bichon_champ', 1]],
+  ult_shiba_samurai: [['dog_7', 1], ['dog_1', 1], ['dog_sigor', 1]],
+  ult_husky: [['dog_husky_base', 1], ['hero_poodle_captain', 1]],
+  ult_doberman: [['dog_doberman_base', 1], ['ult_sigor_sheriff_new', 1]],
+  ult_baekgu: [['dog_7', 2], ['dog_1', 1]],
+  ult_collie_mecha: [['job_collie', 1], ['hero_corgi_baker_master', 1]],
+  job_dalmatian: [['ult_sigor_sheriff_new', 1], ['job_bulldog', 1]],
+  job_bloodhound: [['job_collie', 1], ['hero_pomeranian_allnighter', 1]],
+  myth_werewolf_shepherd: [['dog_doberman_base', 1], ['job_dachshund_jiangshi', 1], ['dog_6', 1]],
+  ult_retriever: [['hero_corgi_baker_master', 1], ['job_corgi', 1], ['hero_pomeranian_allnighter', 1]],
+  ult_tuxedo_007_new: [['job_tuxedo', 1], ['job_cheese_mafia', 1], ['cat_tuxedo', 1]],
+  hero_scottish_angler: [['job_scottish', 2], ['cat_1', 1]],
+  job_exotic_champ: [['job_exotic', 2], ['cat_8', 1]],
+  hero_american_curl_champ: [['job_american_curl', 2], ['cat_7', 1]],
+  hero_siamese_captain: [['job_siamese_cleaner', 2], ['job_scottish', 1]],
+  hero_persian_allnighter: [['job_persian_scholar', 2], ['cat_5', 1]],
+  job_rusblue: [['cat_3', 2], ['job_persian_scholar', 1]],
+  cat_mainecoon_base: [['cat_bengal', 1], ['job_american_curl', 1], ['cat_4', 1]],
+  cat_savannah_base: [['cat_bengal', 2], ['cat_8', 1]],
+  job_sphynx: [['job_persian_scholar', 1], ['job_cheese_mafia', 1], ['cat_2', 1]],
+  ult_sigor_sheriff_new: [['job_sigor', 1], ['job_poodle_pirate', 1], ['dog_sigor', 1]],
+  hero_corgi_baker_master: [['job_corgi', 2], ['dog_2', 1]],
+  job_bulldog: [['job_bulldog_nobelt', 2], ['dog_5', 1]],
+  hero_bichon_champ: [['job_bichon_wrestler', 2], ['dog_bichon', 1]],
+  hero_poodle_captain: [['job_poodle_pirate', 2], ['job_corgi', 1]],
+  hero_pomeranian_allnighter: [['job_pomeranian_student', 2], ['dog_8', 1]],
+  job_collie: [['job_pomeranian_student', 1], ['dog_1', 1], ['dog_bichon', 1]],
+  dog_husky_base: [['dog_6', 2], ['dog_2', 1]],
+  dog_doberman_base: [['job_dachshund_jiangshi', 1], ['job_bulldog_nobelt', 1], ['dog_5', 1]],
+  dog_7: [['dog_1', 2], ['dog_sigor', 1]],
+  job_tuxedo: [['cat_tuxedo', 2], ['cat_8', 1]],
+  job_scottish: [['cat_1', 2], ['cat_4', 1]],
+  job_exotic: [['cat_8', 2], ['cat_tuxedo', 1]],
+  cat_3: [['cat_tuxedo', 1], ['cat_2', 1], ['cat_7', 1]],
+  cat_bengal: [['cat_8', 1], ['cat_tuxedo', 1], ['cat_7', 1]],
+  job_siamese_cleaner: [['cat_2', 2], ['cat_tuxedo', 1]],
+  job_american_curl: [['cat_7', 2], ['cat_8', 1]],
+  job_persian_scholar: [['cat_5', 2], ['cat_4', 1]],
+  job_cheese_mafia: [['cat_4', 3]],
+  job_sigor: [['dog_sigor', 2], ['dog_5', 1]],
+  job_corgi: [['dog_2', 2], ['dog_4', 1]],
+  job_bulldog_nobelt: [['dog_5', 2], ['dog_sigor', 1]],
+  dog_6: [['dog_sigor', 1], ['dog_bichon', 1], ['dog_3', 1]],
+  dog_1: [['dog_bichon', 1], ['dog_sigor', 1], ['dog_5', 1]],
+  job_bichon_wrestler: [['dog_bichon', 2], ['dog_5', 1]],
+  job_pomeranian_student: [['dog_8', 2], ['dog_4', 1]],
+  job_dachshund_jiangshi: [['dog_4', 3]],
+  job_poodle_pirate: [['dog_3', 2], ['dog_sigor', 1]],
+};
 
 function buildDefaultRecipes() {
   const out = {};
