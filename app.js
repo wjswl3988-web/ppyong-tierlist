@@ -48,6 +48,8 @@ export const CHARACTERS = [
   { id: 'myth_werewolf_shepherd', name: '저먼 셰퍼드 (달밤의 늑대인간)', img: 'dog_myth_werewolf_shepherd.png', side: 'dog', cat: 'mythic' },
   { id: 'myth_hades_rottweiler', name: '로트와일러 (지옥의 군주)', img: 'dog_myth_hades_rottweiler.png', side: 'dog', cat: 'mythic' },
   { id: 'myth_white_thorn_crown', name: '화이트 (가시 왕관)', img: 'cat_white_crown_redeye.png', side: 'cat', cat: 'mythic' },
+  { id: 'job_bichon_red_hero', name: '비숑 (레드 히어로)', img: 'dog_job_bichon_red_hero.png', side: 'dog', cat: 'job' },
+  { id: 'job_curl_blue_hero', name: '아메리칸 컬 (블루 히어로)', img: 'cat_job_curl_blue_hero.png', side: 'cat', cat: 'job' },
   { id: 'job_cornish', name: '코니시 렉스 (UFO 외계인 침략자)', img: 'cat_job_cornish_rex_ufo.png', side: 'cat', cat: 'job' },
 
   { id: 'cat_1', name: '스코티시폴드', img: 'cat_1.png', side: 'cat', cat: 'base' },
